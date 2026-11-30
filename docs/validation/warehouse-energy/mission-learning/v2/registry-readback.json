@@ -1,0 +1,67 @@
+{
+  "model": {
+    "createTimeSinceEpoch": "1796064569163",
+    "customProperties": {},
+    "description": "Simulated crossing wait and bay traversal cost from robot camera and telemetry.",
+    "id": "1",
+    "lastUpdateTimeSinceEpoch": "1796064569163",
+    "name": "warehouse-mission-cost",
+    "state": "LIVE"
+  },
+  "version": {
+    "createTimeSinceEpoch": "1796070736750",
+    "customProperties": {
+      "code_sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "26d54cba0641ae55f92ebd4fb1b124cd0cc4b02cb5438e5d1c9ed6dcd80aeb3e"
+      },
+      "dataset_sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "9930a5328d961a8c4a58a5ff1856f51647b8f05afa839edb673fd3e0a62af7d3"
+      },
+      "image": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869"
+      },
+      "parent_sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897"
+      },
+      "pipeline_run": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "20d9cb21-0e76-4342-92e5-5c5305c7d7a7"
+      },
+      "split_sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "1858d9bdcda5728dcec56e395bae942311f22e840e96fb03221038c808360313"
+      }
+    },
+    "id": "5",
+    "lastUpdateTimeSinceEpoch": "1796070736750",
+    "name": "v2-c7c0788cc81c",
+    "registeredModelId": "1",
+    "state": "LIVE"
+  },
+  "artifact": {
+    "artifactType": "model-artifact",
+    "createTimeSinceEpoch": "1796070736784",
+    "customProperties": {
+      "sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "c7c0788cc81cca5ebc26591a924c0eb3e04c81a19a111ea854118042f55b866c"
+      }
+    },
+    "id": "2",
+    "lastUpdateTimeSinceEpoch": "1796070736784",
+    "modelFormatName": "PyTorch",
+    "modelFormatVersion": "1",
+    "name": "checkpoint-c7c0788cc81c",
+    "uri": "s3://warehouse-missions/mission-learning/v2/releases/c7c0788cc81cca5ebc26591a924c0eb3e04c81a19a111ea854118042f55b866c/v2.pt"
+  },
+  "parent": {
+    "model_id": "1",
+    "version_id": "2",
+    "artifact_id": "1"
+  },
+  "endpoint": "https://warehouse-mission-registry.rhoai-model-registries.svc:8443/api/model_registry/v1alpha3"
+}

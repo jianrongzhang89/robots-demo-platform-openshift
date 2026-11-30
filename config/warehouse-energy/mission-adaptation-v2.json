@@ -1,0 +1,22 @@
+{
+  "parent_sha256": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897",
+  "split_sha256": "1858d9bdcda5728dcec56e395bae942311f22e840e96fb03221038c808360313",
+  "seed": 1702,
+  "epochs": [1, 2, 4, 8, 12],
+  "batch_size": 12,
+  "head_lr": 0.0003,
+  "encoder_lr": 0.000015,
+  "weight_decay": 0.01,
+  "arms": ["v2", "heads_only", "telemetry", "vision"],
+  "fit_blocks": ["early_train", "adapt_train"],
+  "selection_block": "adapt_validation",
+  "calibration_block": "adapt_calibration",
+  "selection_metric": "Equal-weight mean of task MAE divided by 60 seconds for dispatch and 30 seconds for bay.",
+  "later_block": "later_test",
+  "regression_block": "early_regression",
+  "bay_anchor": "Use the left traversal's pre-divergence frame for both candidates and all policies.",
+  "bay_primary": "Average paired travel times across both marked placements per layout. Report clear controls separately.",
+  "interval": "Percentile bootstrap of 10000 independent group resamples, stratified by traffic regime for dispatch.",
+  "parent_and_candidate_physics": "Use the released v1 physics and charger budget for every model.",
+  "live_probe_selection": "Use the first later schedule in each traffic regime, paired in order with the first three later bay layouts. Alternate left/right/left markers, run v1 and v2 on the same fixtures."
+}

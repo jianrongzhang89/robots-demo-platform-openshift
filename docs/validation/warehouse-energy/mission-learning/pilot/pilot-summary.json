@@ -1,0 +1,208 @@
+{
+  "regimes": {
+    "quiet": {
+      "pairs": 10,
+      "mean_direct_wait_s": 0.0,
+      "direct_wins": 10,
+      "mean_direct_minus_bypass_wh": -0.14134493475780463,
+      "schedule_sd_wh": 0.0002615236846739304
+    },
+    "intermittent": {
+      "pairs": 10,
+      "mean_direct_wait_s": 48.9686,
+      "direct_wins": 6,
+      "mean_direct_minus_bypass_wh": -0.004937758621758437,
+      "schedule_sd_wh": 0.05382353905010375
+    },
+    "sustained": {
+      "pairs": 10,
+      "mean_direct_wait_s": 103.8892,
+      "direct_wins": 0,
+      "mean_direct_minus_bypass_wh": 0.14740775312726342,
+      "schedule_sd_wh": 0.059592855672362804
+    }
+  },
+  "independent_layouts": 5,
+  "bay_penalty_mean_s": 39.285,
+  "bay_penalty_layout_sd_s": 6.552315163360203,
+  "route_within_regime_schedule_sd_wh": 0.04636216200632707,
+  "costs": {
+    "aisle": {
+      "accepted": 60,
+      "attempts": 60,
+      "raw_bytes": 327068395,
+      "observed_worker_s": 3406.863307215739
+    },
+    "bay": {
+      "accepted": 30,
+      "attempts": 31,
+      "raw_bytes": 97198400,
+      "observed_worker_s": 670.8342241733335
+    }
+  },
+  "acquisition_elapsed_s": 492.4536032676697,
+  "budgets": {
+    "early_train": {
+      "groups": {
+        "aisle": 30,
+        "bay": 16
+      },
+      "forced_traversals": {
+        "aisle": 120,
+        "bay": 96
+      },
+      "worker_hours": 2.4889989254961513,
+      "raw_gib": 0.898886164650321
+    },
+    "early_validation": {
+      "groups": {
+        "aisle": 12,
+        "bay": 8
+      },
+      "forced_traversals": {
+        "aisle": 48,
+        "bay": 48
+      },
+      "worker_hours": 1.055229279013868,
+      "raw_gib": 0.38852184638381004
+    },
+    "early_calibration": {
+      "groups": {
+        "aisle": 24,
+        "bay": 24
+      },
+      "forced_traversals": {
+        "aisle": 96,
+        "bay": 144
+      },
+      "worker_hours": 2.408607102104773,
+      "raw_gib": 0.9218805953860283
+    },
+    "adapt_train": {
+      "groups": {
+        "aisle": 30,
+        "bay": 16
+      },
+      "forced_traversals": {
+        "aisle": 120,
+        "bay": 96
+      },
+      "worker_hours": 2.4889989254961513,
+      "raw_gib": 0.898886164650321
+    },
+    "adapt_validation": {
+      "groups": {
+        "aisle": 12,
+        "bay": 8
+      },
+      "forced_traversals": {
+        "aisle": 48,
+        "bay": 48
+      },
+      "worker_hours": 1.055229279013868,
+      "raw_gib": 0.38852184638381004
+    },
+    "adapt_calibration": {
+      "groups": {
+        "aisle": 24,
+        "bay": 24
+      },
+      "forced_traversals": {
+        "aisle": 96,
+        "bay": 144
+      },
+      "worker_hours": 2.408607102104773,
+      "raw_gib": 0.9218805953860283
+    },
+    "early_regression": {
+      "groups": {
+        "aisle": 60,
+        "bay": 42
+      },
+      "forced_traversals": {
+        "aisle": 240,
+        "bay": 252
+      },
+      "worker_hours": 5.350683531088599,
+      "raw_gib": 1.9788184575736523
+    },
+    "later_test": {
+      "groups": {
+        "aisle": 54,
+        "bay": 28
+      },
+      "forced_traversals": {
+        "aisle": 216,
+        "bay": 168
+      },
+      "worker_hours": 4.450383211485368,
+      "raw_gib": 1.603511406108737
+    }
+  },
+  "queue_baseline": {
+    "mean_excess_wh": 0.10881130047402908,
+    "mean_absolute_wait_error_s": 43.23126666666666,
+    "correct_choices": 0,
+    "pairs": 30,
+    "held_out_median_wait_range_s": [
+      47.584,
+      55.971999999999994
+    ],
+    "always_choose": {
+      "direct": {
+        "correct_choices": 16,
+        "mean_excess_wh": 0.0545931601949646
+      },
+      "bypass": {
+        "correct_choices": 14,
+        "mean_excess_wh": 0.05421814027906448
+      }
+    },
+    "distinct_dispatch_occupancy_states": 1
+  },
+  "clear_routes_by_payload": {
+    "0.0": {
+      "modeled_wh": {
+        "direct": 0.4845393075491098,
+        "bypass": 0.6258102735741852
+      },
+      "observed_idle_w": 10.0,
+      "approximate_crossover_s": 50.857547769027136
+    },
+    "0.5": {
+      "modeled_wh": {
+        "direct": 0.4844517543051766,
+        "bypass": 0.6258706577957104
+      },
+      "observed_idle_w": 10.0,
+      "approximate_crossover_s": 50.910805256592155
+    }
+  },
+  "examples": {
+    "direct_wait_s": 30,
+    "extra_bay_s": 30
+  },
+  "within_layout_switches": 5,
+  "camera_check": {
+    "schedules": 15,
+    "min_cart_width_px": 18,
+    "max_cart_width_px": 28,
+    "width_wait_pearson_r": 0.9680037394684469
+  },
+  "milestone_reconciliation": {
+    "status": "pass",
+    "absolute_differences": {
+      "direct_wh": 0.0,
+      "bypass_wh": 0.0,
+      "wait_s": 0.0,
+      "left_bay_extra_s": 0.0,
+      "right_bay_extra_s": 0.0
+    }
+  },
+  "dataset_sha256": {
+    "attempts.jsonl": "c952a4e00f808c8d936f980ff2b0f26575a04145a31aadb2b137498634f07cdc",
+    "examples.jsonl": "9a79a97d6395e45f5161593a9ebd791fa3eede762db32e45492190f1dd72a623",
+    "pairs.jsonl": "bad070478bc392a74e3af33347c8f9078f8b0f53e3b2f65dbc984f5140e8208c",
+    "split-manifest.json": "1858d9bdcda5728dcec56e395bae942311f22e840e96fb03221038c808360313"
+  }
+}

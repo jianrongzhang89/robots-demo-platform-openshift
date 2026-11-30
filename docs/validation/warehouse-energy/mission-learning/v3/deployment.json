@@ -1,0 +1,26 @@
+{
+  "namespace": "warehouse-energy",
+  "name": "warehouse-mission-v3",
+  "uid": "cfeeb397-3eef-4f24-a399-405cafca67b6",
+  "labels": {
+    "modelregistry.opendatahub.io/inference-service-id": "8",
+    "modelregistry.opendatahub.io/model-version-id": "7",
+    "modelregistry.opendatahub.io/name": "warehouse-mission-registry",
+    "modelregistry.opendatahub.io/registered-model-id": "1",
+    "opendatahub.io/dashboard": "true"
+  },
+  "annotations": {
+    "modelFormat": "warehouse-mission",
+    "security.opendatahub.io/enable-auth": "true",
+    "serving.kserve.io/deploymentMode": "Standard",
+    "serving.kserve.io/visibility": "cluster-local"
+  },
+  "ready": [
+    {
+      "lastTransitionTime": "2026-11-30T21:24:09Z",
+      "status": "True",
+      "type": "Ready"
+    }
+  ],
+  "url": "https://warehouse-mission-v3-predictor.warehouse-energy.svc.cluster.local:8443"
+}

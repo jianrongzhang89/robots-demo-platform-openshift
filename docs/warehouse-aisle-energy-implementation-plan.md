@@ -4,6 +4,8 @@
 
 Deliver a repeatable warehouse demonstration in which an operator submits a job, sees energy and arrival forecasts for both aisles, and watches the robot execute the selected route. After arrival, show how the same job performed on the other aisle under the same traffic schedule. The first engineering milestone is an executable test of the estimated 90 s crossover. The final deliverable is a replay with a held-out scorecard that identifies what OpenShift AI contributed. [Research use case](robot-energy-optimization-research.md#which-aisle-costs-less-for-this-delivery) · [Geometry and energy estimates](warehouse-aisle-energy-demo-analysis.md)
 
+The follow-on demo uses these paired aisle trials to fine-tune a model on camera and telemetry data from earlier missions. It adds an onboard navigation decision and compares both model versions on later trips. [Mission-learning demo plan](warehouse-mission-learning-demo-plan.md)
+
 ## 1. Build and qualify the two aisles
 
 **Robotics.** Add a versioned flat-floor fixture under `config/warehouse-energy/`. Use the 14 m direct aisle, 18 m bypass, and two controlled crossings on the direct aisle between the fork and the rejoin. Include the charger link in the graph. Extend the navigation generator to build the floor, graph and corridor masks from this fixture. It currently hard-codes the position of the ramp decks. Score both routes before generating the selected corridor's Nav2 mask. Reuse the robot, velocity limits, simulated energy plugin and RMF/Nav2 waypoint audit. [Navigation generator](../scripts/warehouse-energy/build_navigation.py) · [Forced-route runner](../scripts/warehouse-energy/run_stage3_nav.py) · [Telemetry plugin](../scripts/warehouse-energy/WarehouseTelemetry.cc)

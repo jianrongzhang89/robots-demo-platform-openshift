@@ -1,0 +1,70 @@
+{
+  "workload": "transfer-deck-v3",
+  "registered_model": "v3-03ee97eea27f",
+  "passes_bay_demo": true,
+  "release_scope": "Transfer-deck simulation only; original v1 warehouse entry point retained",
+  "later_by_payload": {
+    "0.0": {
+      "v1": {
+        "mean_bay_s": 54.165166666666664,
+        "correct": 17
+      },
+      "v3": {
+        "mean_bay_s": 48.05158333333333,
+        "correct": 24
+      },
+      "vision": {
+        "mean_bay_s": 62.24241666666667,
+        "correct": 8
+      },
+      "telemetry": {
+        "mean_bay_s": 58.89208333333333,
+        "correct": 12
+      },
+      "site_rule": {
+        "mean_bay_s": 48.05158333333333,
+        "correct": 24
+      }
+    },
+    "0.5": {
+      "v1": {
+        "mean_bay_s": 98.67458333333333,
+        "correct": 4
+      },
+      "v3": {
+        "mean_bay_s": 69.52333333333334,
+        "correct": 24
+      },
+      "vision": {
+        "mean_bay_s": 83.50416666666666,
+        "correct": 14
+      },
+      "telemetry": {
+        "mean_bay_s": 86.70458333333333,
+        "correct": 12
+      },
+      "site_rule": {
+        "mean_bay_s": 69.52333333333334,
+        "correct": 24
+      }
+    }
+  },
+  "safety": {
+    "minimum_test_soc": 0.784311871292,
+    "minimum_test_clearance_m": 0.13484059580344482,
+    "minimum_live_soc": 0.774964274088,
+    "minimum_live_clearance_m": 0.11783603241092644,
+    "max_live_duration_s": 198.474,
+    "live_modes_verified": 4
+  },
+  "attempt_counts": {
+    "adapt": {
+      "accepted": 208
+    },
+    "test": {
+      "accepted": 144
+    }
+  },
+  "first_test_start_utc": "2026-11-30T21:24:01.511568+00:00",
+  "training_finished": "2026-11-30T21:23:45+00:00"
+}

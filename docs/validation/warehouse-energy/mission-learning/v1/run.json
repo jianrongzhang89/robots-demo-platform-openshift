@@ -1,0 +1,35 @@
+{
+  "run_id": "b15d54bf-1041-4999-8ba5-e0c04c76dc1c",
+  "pipeline_id": "29ef1cee-285d-4362-acf1-c76c3d73b39c",
+  "pipeline_version_id": "cdb9e224-77a5-4e56-92cb-20110a8c7557",
+  "experiment_id": "fa9766b8-407a-4167-b5f6-49a8b4d84ec0",
+  "endpoint": "https://ds-pipeline-mission-warehouse-energy.apps.ai-dev02.kni.syseng.devcluster.openshift.com",
+  "dataset_sha256": "865c80794160427c6513a9bb4f2c15ff4dbcd706397e145d102453dec7105ee9",
+  "code_sha256": "6921b1013239fd4fbbb4bb5e6a36b5b0567081ee50817cabd527358af3cff281",
+  "image": "registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869",
+  "state": "SUCCEEDED",
+  "created_at": "2026-11-30T18:46:25+00:00",
+  "finished_at": "2026-11-30T18:49:33+00:00",
+  "stages": {
+    "Register": {
+      "state": "SUCCEEDED",
+      "started_at": "2026-11-30T18:48:23+00:00",
+      "finished_at": "2026-11-30T18:49:33+00:00"
+    },
+    "Fit": {
+      "state": "SUCCEEDED",
+      "started_at": "2026-11-30T18:47:16+00:00",
+      "finished_at": "2026-11-30T18:47:40+00:00"
+    },
+    "Validate": {
+      "state": "SUCCEEDED",
+      "started_at": "2026-11-30T18:46:45+00:00",
+      "finished_at": "2026-11-30T18:47:06+00:00"
+    },
+    "Calibrate": {
+      "state": "SUCCEEDED",
+      "started_at": "2026-11-30T18:47:50+00:00",
+      "finished_at": "2026-11-30T18:48:13+00:00"
+    }
+  }
+}

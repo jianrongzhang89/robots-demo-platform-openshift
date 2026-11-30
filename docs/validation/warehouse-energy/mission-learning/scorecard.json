@@ -1,0 +1,404 @@
+{
+  "status": "pass",
+  "seed": 17,
+  "fixture_sha256": "914e691c8954792525320ebe19100f6306884e64d7d213f508204b546d0fe612",
+  "auditor_sha256": "f2fb8af326edbc769a0e931cffeb3f637fb1b7869f53d7bc63f6b3c26188d052",
+  "smoke_manifest_sha256": "20bfe4c22ad3b0fa47794048c4faf111748856eb9d73f99103a8bfe6c70fcfb2",
+  "controls_manifest_sha256": "feb9266a00aae194b7b01fac27207789c3d5222c4a849a8ad24ed2844562789a",
+  "aisle": {
+    "busy": {
+      "direct_wh": 0.8228954319152805,
+      "bypass_wh": 0.6253441828256235,
+      "direct_wait_s": 121.89200000000001,
+      "direct_minus_bypass_wh": 0.19755124908965693
+    },
+    "clear": {
+      "direct_wh": 0.48406281091043707,
+      "bypass_wh": 0.6253548051577592,
+      "direct_wait_s": 0.0,
+      "direct_minus_bypass_wh": -0.14129199424732214
+    }
+  },
+  "bay_clear_s": {
+    "left": 46.072,
+    "right": 46.178
+  },
+  "bay": [
+    {
+      "slow_side": "right",
+      "faster_side": "left",
+      "measured_s": {
+        "left": 45.949999999999996,
+        "right": 89.80199999999999
+      },
+      "extra_over_clear_s": {
+        "left": -0.12200000000000699,
+        "right": 43.623999999999995
+      }
+    },
+    {
+      "slow_side": "left",
+      "faster_side": "right",
+      "measured_s": {
+        "left": 89.016,
+        "right": 46.114000000000004
+      },
+      "extra_over_clear_s": {
+        "left": 42.944,
+        "right": -0.06399999999999295
+      }
+    }
+  ],
+  "raw_archive": {
+    "file": "mission-learning-seed17.tar.gz",
+    "sha256": "eb88dcd7ad7b6ac075f4b8698ceb9481d8f66902eb6aa0428966a9c1bdbaec20",
+    "bytes": 8833579
+  },
+  "runtime_image": "image-registry.openshift-image-registry.svc:5000/semantic-navigation/phase8-multilevel-fix@sha256:46042806035753067de14010aff4eb5d2c63e929f7c5a93e1c139311ee06c99e",
+  "series": {
+    "smoke-17": {
+      "manifest": {
+        "status": "audited",
+        "seed": 17,
+        "series": "smoke",
+        "fixture_sha256": "914e691c8954792525320ebe19100f6306884e64d7d213f508204b546d0fe612",
+        "missions": [
+          {
+            "name": "aisle-direct",
+            "status": "recorded",
+            "artifacts_sha256": "92ccb792c721e4bbf19f9527ac5149d8cb2b7768d632e046445ca68dd5c68f88"
+          },
+          {
+            "name": "aisle-bypass",
+            "status": "recorded",
+            "artifacts_sha256": "359f3162ae9fd362beb693ba5ceb6c942e3ca77f9e326b599ebec285dc7d4b6a"
+          },
+          {
+            "name": "bay-left",
+            "status": "recorded",
+            "artifacts_sha256": "0599c2a3b1e4b8e75c1e4f6006e39558340bb33f35120ce77cf4a62bc5a65249"
+          },
+          {
+            "name": "bay-right",
+            "status": "recorded",
+            "artifacts_sha256": "3fd0d713dfd110cdb6f9ca4dc74a5a58539ce86b154ad1e05cd811baee41f616"
+          }
+        ]
+      },
+      "trials": [
+        {
+          "mission": "aisle-direct",
+          "route": "direct",
+          "side": "left",
+          "wait_s": 121.89200000000001,
+          "bay_s": 45.976,
+          "delivery_s": 295.62,
+          "modeled_wh": 0.8228954319152805,
+          "pallet_clearance_m": 0.16832339812130587,
+          "bay_middle_speed_mps": 0.09991908209182558,
+          "bay_entry": {
+            "pose_s": 264.644,
+            "x_m": 12.606230433273826,
+            "y_m": -4.413813260469988e-06,
+            "yaw_rad": -0.00025330948117891747,
+            "speed_mps": 0.036864904182793944,
+            "payload_kg": 0.5,
+            "energy_sample_s": 264.628,
+            "soc_fraction": 0.769356536142,
+            "battery_w": 10.000459475
+          },
+          "bay_entry_s": 264.644,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "aisle-bypass",
+          "route": "bypass",
+          "side": "left",
+          "wait_s": 0.0,
+          "bay_s": 46.11200000000002,
+          "delivery_s": 224.122,
+          "modeled_wh": 0.6253441828256235,
+          "pallet_clearance_m": 0.16905144566351932,
+          "bay_middle_speed_mps": 0.09991869904579707,
+          "bay_entry": {
+            "pose_s": 193.01,
+            "x_m": 12.606599366291968,
+            "y_m": 0.00157121768859632,
+            "yaw_rad": -0.01827136995766448,
+            "speed_mps": 0.036685403215166695,
+            "payload_kg": 0.5,
+            "energy_sample_s": 192.996,
+            "soc_fraction": 0.777603412735,
+            "battery_w": 10.0197860856
+          },
+          "bay_entry_s": 193.01,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 10
+          }
+        },
+        {
+          "mission": "bay-left",
+          "route": "bay_reset",
+          "side": "left",
+          "wait_s": 0.0,
+          "bay_s": 45.949999999999996,
+          "delivery_s": 52.599999999999994,
+          "modeled_wh": 0.14748654010122733,
+          "pallet_clearance_m": 0.16840260833082293,
+          "bay_middle_speed_mps": 0.09991745965904206,
+          "bay_entry": {
+            "pose_s": 21.65,
+            "x_m": 12.6067340141468,
+            "y_m": -7.354497338686828e-06,
+            "yaw_rad": -4.7414223350376026e-05,
+            "speed_mps": 0.036407973742458556,
+            "payload_kg": 0.5,
+            "energy_sample_s": 21.65,
+            "soc_fraction": 0.797493755461,
+            "battery_w": 10.001502594
+          },
+          "bay_entry_s": 21.65,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "bay-right",
+          "route": "bay_reset",
+          "side": "right",
+          "wait_s": 0.0,
+          "bay_s": 89.80199999999999,
+          "delivery_s": 96.472,
+          "modeled_wh": 0.2688842543182392,
+          "pallet_clearance_m": 0.17241158188729228,
+          "bay_middle_speed_mps": 0.034997269771507356,
+          "bay_entry": {
+            "pose_s": 21.67,
+            "x_m": 12.607040189507504,
+            "y_m": -7.305656820255699e-06,
+            "yaw_rad": -5.0587658093584546e-05,
+            "speed_mps": 0.036146793145541964,
+            "payload_kg": 0.5,
+            "energy_sample_s": 21.67,
+            "soc_fraction": 0.797491427257,
+            "battery_w": 10.0014822194
+          },
+          "bay_entry_s": 21.67,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 12
+          }
+        }
+      ]
+    },
+    "controls-17": {
+      "manifest": {
+        "status": "audited",
+        "seed": 17,
+        "series": "controls",
+        "fixture_sha256": "914e691c8954792525320ebe19100f6306884e64d7d213f508204b546d0fe612",
+        "missions": [
+          {
+            "name": "clear-direct",
+            "status": "recorded",
+            "artifacts_sha256": "a05870a515b905d7acc44ce1e3ff67c48211ebd38fd8dc53fada660f1b624272"
+          },
+          {
+            "name": "clear-bypass",
+            "status": "recorded",
+            "artifacts_sha256": "5d7c996c8f182823ab5f8478402a572d373a152738c944c5fd13593a1eb824c7"
+          },
+          {
+            "name": "clear-left",
+            "status": "recorded",
+            "artifacts_sha256": "0bb3d0b712ce119a7e7ca882c080d400372cb8bac9031f648f7d7bb4e90193df"
+          },
+          {
+            "name": "clear-right",
+            "status": "recorded",
+            "artifacts_sha256": "d45b89c9b87112fc3aca595f9184aca4c905d5b0965157c06e5ca8ebd6a9b01d"
+          },
+          {
+            "name": "left-left",
+            "status": "recorded",
+            "artifacts_sha256": "696d9815e68cc5aeab81a12f94d3dc030d8028713753efc421b5e559f93d5b55"
+          },
+          {
+            "name": "left-right",
+            "status": "recorded",
+            "artifacts_sha256": "eea298d6138623a6b73728c6f8254e68189d916ed019f21aa065f958aecadd06"
+          }
+        ]
+      },
+      "trials": [
+        {
+          "mission": "clear-direct",
+          "route": "direct",
+          "side": "left",
+          "wait_s": 0.0,
+          "bay_s": 45.988,
+          "delivery_s": 173.644,
+          "modeled_wh": 0.48406281091043707,
+          "pallet_clearance_m": 0.16854849150674767,
+          "bay_middle_speed_mps": 0.09992084249561863,
+          "bay_entry": {
+            "pose_s": 142.656,
+            "x_m": 12.60615985726572,
+            "y_m": -4.061559212191303e-06,
+            "yaw_rad": -0.00026123839162894407,
+            "speed_mps": 0.03692103704729302,
+            "payload_kg": 0.5,
+            "energy_sample_s": 142.648,
+            "soc_fraction": 0.783474901254,
+            "battery_w": 10.0009335527
+          },
+          "bay_entry_s": 142.656,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "clear-bypass",
+          "route": "bypass",
+          "side": "left",
+          "wait_s": 0.0,
+          "bay_s": 46.0,
+          "delivery_s": 224.126,
+          "modeled_wh": 0.6253548051577592,
+          "pallet_clearance_m": 0.16921982015305487,
+          "bay_middle_speed_mps": 0.0999181826929881,
+          "bay_entry": {
+            "pose_s": 193.126,
+            "x_m": 12.607029233172518,
+            "y_m": 0.0016936580328777515,
+            "yaw_rad": -0.02211128823672629,
+            "speed_mps": 0.0363843345839113,
+            "payload_kg": 0.5,
+            "energy_sample_s": 193.122,
+            "soc_fraction": 0.777588865975,
+            "battery_w": 10.0172715107
+          },
+          "bay_entry_s": 193.126,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "clear-left",
+          "route": "bay_reset",
+          "side": "left",
+          "wait_s": 0.0,
+          "bay_s": 46.072,
+          "delivery_s": 52.818,
+          "modeled_wh": 0.14809382388540068,
+          "pallet_clearance_m": 0.16794122344399087,
+          "bay_middle_speed_mps": 0.09992008702275179,
+          "bay_entry": {
+            "pose_s": 21.746,
+            "x_m": 12.606069168389922,
+            "y_m": -1.010192506524366e-05,
+            "yaw_rad": -8.174503609372123e-05,
+            "speed_mps": 0.03684503791779454,
+            "payload_kg": 0.5,
+            "energy_sample_s": 21.734,
+            "soc_fraction": 0.797484024158,
+            "battery_w": 10.0009215819
+          },
+          "bay_entry_s": 21.746,
+          "frames": {
+            "dispatch": 7,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "clear-right",
+          "route": "bay_reset",
+          "side": "right",
+          "wait_s": 0.0,
+          "bay_s": 46.178,
+          "delivery_s": 52.837999999999994,
+          "modeled_wh": 0.14814068676783368,
+          "pallet_clearance_m": 0.16695405838801192,
+          "bay_middle_speed_mps": 0.10002496521559186,
+          "bay_entry": {
+            "pose_s": 21.66,
+            "x_m": 12.60501526750967,
+            "y_m": -7.163623730477048e-06,
+            "yaw_rad": -4.3451958701678124e-05,
+            "speed_mps": 0.03781947685991446,
+            "payload_kg": 0.5,
+            "energy_sample_s": 21.65,
+            "soc_fraction": 0.797493751398,
+            "battery_w": 10.0007832933
+          },
+          "bay_entry_s": 21.66,
+          "frames": {
+            "dispatch": 7,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "left-left",
+          "route": "bay_reset",
+          "side": "left",
+          "wait_s": 0.0,
+          "bay_s": 89.016,
+          "delivery_s": 95.67,
+          "modeled_wh": 0.26666615111054137,
+          "pallet_clearance_m": 0.17328458595690888,
+          "bay_middle_speed_mps": 0.034998043745799914,
+          "bay_entry": {
+            "pose_s": 21.654,
+            "x_m": 12.605898717011941,
+            "y_m": -7.1797530964289e-06,
+            "yaw_rad": -4.78809232794291e-05,
+            "speed_mps": 0.03727279296864645,
+            "payload_kg": 0.5,
+            "energy_sample_s": 21.65,
+            "soc_fraction": 0.797493746864,
+            "battery_w": 10.0008010241
+          },
+          "bay_entry_s": 21.654,
+          "frames": {
+            "dispatch": 7,
+            "bay_entry": 12
+          }
+        },
+        {
+          "mission": "left-right",
+          "route": "bay_reset",
+          "side": "right",
+          "wait_s": 0.0,
+          "bay_s": 46.114000000000004,
+          "delivery_s": 52.786,
+          "modeled_wh": 0.14799524699081454,
+          "pallet_clearance_m": 0.16677632479762838,
+          "bay_middle_speed_mps": 0.10002185802274056,
+          "bay_entry": {
+            "pose_s": 21.672,
+            "x_m": 12.60743749179201,
+            "y_m": -7.382450692723437e-06,
+            "yaw_rad": -4.71627001066264e-05,
+            "speed_mps": 0.03586789426620328,
+            "payload_kg": 0.5,
+            "energy_sample_s": 21.67,
+            "soc_fraction": 0.797491435545,
+            "battery_w": 10.0012078746
+          },
+          "bay_entry_s": 21.672,
+          "frames": {
+            "dispatch": 6,
+            "bay_entry": 12
+          }
+        }
+      ]
+    }
+  }
+}

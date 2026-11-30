@@ -1,0 +1,606 @@
+{
+  "model": {
+    "dataset_sha256": "865c80794160427c6513a9bb4f2c15ff4dbcd706397e145d102453dec7105ee9",
+    "model_sha256": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897",
+    "preprocessing_sha256": "04aa570473fe569d24adc8ad10ab1032321c68fed3be56687cd2c4ec03963833",
+    "uri": "s3://warehouse-missions/mission-learning/models/6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897/v1.pt",
+    "version": "v1-6a31e8c79a00"
+  },
+  "qualified": 11,
+  "scenarios": {
+    "quiet-left": {
+      "directory": "quiet-left-02",
+      "regime": "quiet",
+      "slow_side": "left",
+      "source": "served",
+      "route": "direct",
+      "side": "right",
+      "wait_s": 0.0,
+      "bay_s": 45.774,
+      "delivery_s": 176.302,
+      "modeled_wh": 0.49237293042835134,
+      "pallet_clearance_m": 0.1909154632609777,
+      "minimum_soc": 0.777513551659,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 328,
+      "expiry_observed": true,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": {
+          "direct": {
+            "seconds": 0.0,
+            "upper_s": 41.73881912231445
+          }
+        },
+        "bay": {
+          "left": {
+            "seconds": 40.06016159057617,
+            "upper_s": 46.15616226196289
+          },
+          "right": {
+            "seconds": 0.0,
+            "upper_s": 6.096000671386719
+          }
+        }
+      },
+      "fallback_reasons": {},
+      "latency_ms": {
+        "aisle": 67.7320547401905,
+        "bay": 192.01862160116434
+      },
+      "evidence_sha256": {
+        "task-request.json": "7ea94158f5ef253b95b3dbe1cd11730afd0f5451f32115e9b2a0f876ad89eb19",
+        "dispatch.json": "241a546cd567a0d0a45c741b9b37693c8b9525a3bd50b581a24ad82f4c613ad1",
+        "decisions.json": "d81c221da8f7807e87b542a91fbbc58e4dc84fb394f7fddc32b7e3b334a0eb2b",
+        "bay-plan.json": "343990153f0aac42f7f24fbb7aecd32417250fdaa8086e6cfd7903e5c0a6d7e2",
+        "events.json": "c2bec0205e58ba6871c8c319127781c8934550302eedcb2f226d7a054aac9850",
+        "pose.csv": "2701f2ab5a0ec087f987b34ca382fc738de822d14b1b0138de6cf6412e66e41c",
+        "energy.csv": "3d7bb4c7cc1598362aa746b93464e6380e252f96a724bc257cceda941589dcc7",
+        "captures.json": "ec2c3a1c69040564f47700075809b9933f893fd2d07de3c5ba690ab658674fb3",
+        "effective-fixture.json": "fe548fb6762402fd168153aa4def7a799826864ab25d73bf7695ec1e29688cfe"
+      }
+    },
+    "sustained-left": {
+      "directory": "sustained-left-02",
+      "regime": "sustained",
+      "slow_side": "left",
+      "source": "served",
+      "route": "bypass",
+      "side": "right",
+      "wait_s": 0.0,
+      "bay_s": 45.323999999999984,
+      "delivery_s": 226.802,
+      "modeled_wh": 0.6338271006683323,
+      "pallet_clearance_m": 0.190378148526278,
+      "minimum_soc": 0.771617551243,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "detour_in",
+        "detour_out",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 328,
+      "expiry_observed": true,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": {
+          "direct": {
+            "seconds": 68.3181381225586,
+            "upper_s": 110.05695724487305
+          }
+        },
+        "bay": {
+          "left": {
+            "seconds": 45.59396743774414,
+            "upper_s": 51.68996810913086
+          },
+          "right": {
+            "seconds": 0.0,
+            "upper_s": 6.096000671386719
+          }
+        }
+      },
+      "fallback_reasons": {},
+      "latency_ms": {
+        "aisle": 170.5013234168291,
+        "bay": 114.73816074430943
+      },
+      "evidence_sha256": {
+        "task-request.json": "f52133e6dff1e19085ea1b7b57df1b54b0771a5b16c3bd922472cef0765164b4",
+        "dispatch.json": "05d29e939f9eee71381e007d2c6e4729335c2513a1972702735f1eb40b3fc41b",
+        "decisions.json": "2ccd1194853329079efa775b45b678ede5114066059b3b33e1eb1a64585e3c28",
+        "bay-plan.json": "343990153f0aac42f7f24fbb7aecd32417250fdaa8086e6cfd7903e5c0a6d7e2",
+        "events.json": "56f1fc34cbbb27cd1851d582253a793ce47ab17fb5cca5e9529d41b3e4bb6a0b",
+        "pose.csv": "62fa53e750307b8b28f877e8d8d2904593a718c8c40064b9ad492b1b5214625c",
+        "energy.csv": "f23829d2fa12770df0fd91c5bdf677293fe7e3ee01ce0267a9e3d5d7f9349def",
+        "captures.json": "2d9c7fef30a1d0a4ebc604685c767825b7df3868ee5cd85dffb482579d417d3f",
+        "effective-fixture.json": "e10846761752b6393430f036fbcf417488e85447a44ae7959baeb6a6d96a648e"
+      }
+    },
+    "quiet-right": {
+      "directory": "quiet-right-02",
+      "regime": "quiet",
+      "slow_side": "right",
+      "source": "served",
+      "route": "direct",
+      "side": "left",
+      "wait_s": 0.0,
+      "bay_s": 45.22200000000001,
+      "delivery_s": 175.922,
+      "modeled_wh": 0.4915716373953776,
+      "pallet_clearance_m": 0.12722648612345616,
+      "minimum_soc": 0.777549315558,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 164,
+      "changed_free_cells": 328,
+      "expiry_observed": true,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": {
+          "direct": {
+            "seconds": 0.0,
+            "upper_s": 41.73881912231445
+          }
+        },
+        "bay": {
+          "left": {
+            "seconds": 1.8163559436798096,
+            "upper_s": 7.912356615066528
+          },
+          "right": {
+            "seconds": 44.70061111450195,
+            "upper_s": 50.79661178588867
+          }
+        }
+      },
+      "fallback_reasons": {},
+      "latency_ms": {
+        "aisle": 119.43305004388094,
+        "bay": 119.82412077486515
+      },
+      "evidence_sha256": {
+        "task-request.json": "1cf845c50085ae5ffdde3a922066f78c11d303d59a95512804c93dd8c8e36926",
+        "dispatch.json": "6e5b1e16a9197626337e130bf33bb811d9b62f69a4cf7205124871bb13524dbd",
+        "decisions.json": "aa57657c6fdf28d74d28da65689b634f26c311358a5ba263d2d8afbb54a6163c",
+        "bay-plan.json": "966ce13a3cf0460e8eb39e68b19ed14b6ce53c158a1b61debe45c686fca6909e",
+        "events.json": "3da4f75742858f6d43b654d42f79f39abe94f4712467b2df0e03d8e7cfb7f12a",
+        "pose.csv": "91a56e686b1de05aec272fc80cd4cfac06a6842eb96337f12a1541d2fcbda72d",
+        "energy.csv": "21e800ee374a31b43f5c83c76dc0c1b73be48d7a73921945cb39bbf907b33128",
+        "captures.json": "07aa4370dd14289005846ea3e1111bd3dc9b50be61be0eedaa77d0b3062c14d7",
+        "effective-fixture.json": "fe548fb6762402fd168153aa4def7a799826864ab25d73bf7695ec1e29688cfe"
+      }
+    },
+    "unavailable": {
+      "directory": "unavailable-01",
+      "regime": "sustained",
+      "slow_side": "left",
+      "source": "fallback",
+      "route": "direct",
+      "side": "right",
+      "wait_s": 74.85400000000001,
+      "bay_s": 44.81,
+      "delivery_s": 249.716,
+      "modeled_wh": 0.6963411737970105,
+      "pallet_clearance_m": 0.19034696512003602,
+      "minimum_soc": 0.769017435162,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 0,
+      "expiry_observed": false,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": null,
+        "bay": null
+      },
+      "fallback_reasons": {
+        "aisle": "<urlopen error [Errno 111] Connection refused>",
+        "bay": "<urlopen error [Errno 111] Connection refused>"
+      },
+      "latency_ms": {
+        "aisle": 3.031165339052677,
+        "bay": 8.39466042816639
+      },
+      "evidence_sha256": {
+        "task-request.json": "1cf845c50085ae5ffdde3a922066f78c11d303d59a95512804c93dd8c8e36926",
+        "dispatch.json": "ae28347b263ebc5a255d93e9afe20e6ea5ebc68b5ffafb8e1c6b7bb1cacd1e98",
+        "decisions.json": "2e95524befcec767a26af9827c45437868c4bf72f0c9f0ac5ade809fb96ef138",
+        "bay-plan.json": "70600e80aa0a7fef491741bca7e6d9248613cc8d8a54fcc672b0f46ca112e0e9",
+        "events.json": "4b0dc918c182927cbd3504c4cfbc2870dbab60b181e7b20f304a4dac85ba0c53",
+        "pose.csv": "611d1b0d497ef8cbfcd85840a371f7156930879bb975f854cc2ef7e574b655be",
+        "energy.csv": "1a9b9c672c5085228d3451477a970e8dd21d6db31ecff24326a2c878b4f266d4",
+        "captures.json": "92582bf4cc949b59e1a87a68688d630f2ea3f9232278b1a8adff43eeab96bd7c",
+        "effective-fixture.json": "e10846761752b6393430f036fbcf417488e85447a44ae7959baeb6a6d96a648e"
+      }
+    },
+    "unavailable-right": {
+      "directory": "unavailable-right-01",
+      "regime": "quiet",
+      "slow_side": "right",
+      "source": "fallback",
+      "route": "direct",
+      "side": "right",
+      "wait_s": 0.0,
+      "bay_s": 77.292,
+      "delivery_s": 208.052,
+      "modeled_wh": 0.5804675567086818,
+      "pallet_clearance_m": 0.1881901346971077,
+      "minimum_soc": 0.773840172601,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 0,
+      "expiry_observed": false,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": null,
+        "bay": null
+      },
+      "fallback_reasons": {
+        "aisle": "<urlopen error [Errno 111] Connection refused>",
+        "bay": "<urlopen error [Errno 111] Connection refused>"
+      },
+      "latency_ms": {
+        "aisle": 2.3639248684048653,
+        "bay": 7.270091213285923
+      },
+      "evidence_sha256": {
+        "task-request.json": "ebf802c194202f574596c3f42a3678fbd118c7a594ec16be7056497246220350",
+        "dispatch.json": "f743207752c854ea1641268534ceb13fa9ed3a3d85dd67e3ddfb6d05337eed10",
+        "decisions.json": "a1ab786ac33e8e8c8fd6ee4a84a4c3a4cc3f8a8888f290065d117628eb21e52a",
+        "bay-plan.json": "70600e80aa0a7fef491741bca7e6d9248613cc8d8a54fcc672b0f46ca112e0e9",
+        "events.json": "f393fcd22e60d754c9baa2eb0c2d09ead2893973c33eedf270eff760a33d2995",
+        "pose.csv": "2de65a61c28699387d97c46f032cc0b45eced1a0b7df6d7c0f771ce7999b06e3",
+        "energy.csv": "f1c5af7b431bdfa7543c61af339039d40f14db053f59f362c9033c01aada65a5",
+        "captures.json": "01ffca9951f6b49c16ffd0880a974482579bc3c259642e5f923432855e52251c",
+        "effective-fixture.json": "fe548fb6762402fd168153aa4def7a799826864ab25d73bf7695ec1e29688cfe"
+      }
+    },
+    "stale": {
+      "directory": "stale-01",
+      "regime": "sustained",
+      "slow_side": "left",
+      "source": "fallback",
+      "route": "direct",
+      "side": "right",
+      "wait_s": 74.31800000000001,
+      "bay_s": 44.99800000000002,
+      "delivery_s": 249.93400000000003,
+      "modeled_wh": 0.6969513684459072,
+      "pallet_clearance_m": 0.19051616223089135,
+      "minimum_soc": 0.768984621974,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 0,
+      "expiry_observed": false,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": null,
+        "bay": null
+      },
+      "fallback_reasons": {
+        "aisle": "stale_frame",
+        "bay": "stale_frame"
+      },
+      "latency_ms": {
+        "aisle": 0.023612752556800842,
+        "bay": 0.055285170674324036
+      },
+      "evidence_sha256": {
+        "task-request.json": "665e744a33b30400b321a3431edc8bd0a91c63f76c78cbc14da0f42b8cd5163b",
+        "dispatch.json": "a0a531d41c1a285c35173bef0977e0753be751a9b0e091af1361dba7f11f3a1c",
+        "decisions.json": "ea288910a181abfc3814fcf826324daccc5d028b3e7d7c76d11f974fef41bcf9",
+        "bay-plan.json": "70600e80aa0a7fef491741bca7e6d9248613cc8d8a54fcc672b0f46ca112e0e9",
+        "events.json": "7534ea60bfe726c4dc25779d1b25de66f70049d818b1baaaeafaf030a81c3b9e",
+        "pose.csv": "b7d2df7bf2f19533ad10864db4bb008e526f0d60672c5e91939e2d85f54c05e7",
+        "energy.csv": "16d013c8d403bf513b289227974221f3f009f1df41f8881f244c67ab983a4938",
+        "captures.json": "ef04288bd7583c1eab699cd4ff6fb06b370f1fe15235687b8e94d94a40ce3211",
+        "effective-fixture.json": "e10846761752b6393430f036fbcf417488e85447a44ae7959baeb6a6d96a648e"
+      }
+    },
+    "timeout": {
+      "directory": "timeout-01",
+      "regime": "sustained",
+      "slow_side": "left",
+      "source": "fallback",
+      "route": "direct",
+      "side": "right",
+      "wait_s": 70.24000000000001,
+      "bay_s": 49.76000000000002,
+      "delivery_s": 254.69600000000003,
+      "modeled_wh": 0.7102022127921042,
+      "pallet_clearance_m": 0.19051738489692083,
+      "minimum_soc": 0.768440339718,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 0,
+      "expiry_observed": false,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": null,
+        "bay": null
+      },
+      "fallback_reasons": {
+        "aisle": "deadline",
+        "bay": "deadline"
+      },
+      "latency_ms": {
+        "aisle": 1002.5325613096356,
+        "bay": 1003.1352955847979
+      },
+      "evidence_sha256": {
+        "task-request.json": "65503c5a41fc5c6ea328c1975cc3a08eb55c5c18661874134445059cb9a4b24e",
+        "dispatch.json": "fe030cbf203c8e167df3f56f1d4b52a7c4e50daa18d0bdf2f5b8f8defdd67b4c",
+        "decisions.json": "8928d7ad09aae625706704effc7ed119f5a975d52df33435f5e62949880c2625",
+        "bay-plan.json": "70600e80aa0a7fef491741bca7e6d9248613cc8d8a54fcc672b0f46ca112e0e9",
+        "events.json": "26cce5ff8be0dc09d4d6de0d878de66a4691b5850341234d36f9c12d49f6653a",
+        "pose.csv": "accd58bd1659fc9c6e7d9a898538b78c2210388a9f2ead4e8facfb1fb5d14fb7",
+        "energy.csv": "fd5f3383d1b54b8ec17b2c39bf17f26432e74b9e49c4ed5fb87a66f34efdfc9a",
+        "captures.json": "ef04288bd7583c1eab699cd4ff6fb06b370f1fe15235687b8e94d94a40ce3211",
+        "effective-fixture.json": "e10846761752b6393430f036fbcf417488e85447a44ae7959baeb6a6d96a648e"
+      }
+    },
+    "wrong-version": {
+      "directory": "wrong-version-01",
+      "regime": "sustained",
+      "slow_side": "left",
+      "source": "fallback",
+      "route": "direct",
+      "side": "right",
+      "wait_s": 74.08600000000001,
+      "bay_s": 45.45400000000001,
+      "delivery_s": 250.30200000000002,
+      "modeled_wh": 0.6979483406969879,
+      "pallet_clearance_m": 0.19041935039416158,
+      "minimum_soc": 0.768945632949,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 0,
+      "expiry_observed": false,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": null,
+        "bay": null
+      },
+      "fallback_reasons": {
+        "aisle": "wrong_response_identity",
+        "bay": "wrong_response_identity"
+      },
+      "latency_ms": {
+        "aisle": 66.10955391079187,
+        "bay": 124.65285509824753
+      },
+      "evidence_sha256": {
+        "task-request.json": "1cf845c50085ae5ffdde3a922066f78c11d303d59a95512804c93dd8c8e36926",
+        "dispatch.json": "7f044e2778ef361edeb5c7c9d76706ae9cc13e99afd9a0b6919c3f23b3c1439a",
+        "decisions.json": "4cece06513300439033f91912376394ce90cdbcf40698b5eee9fea7f9eec4496",
+        "bay-plan.json": "70600e80aa0a7fef491741bca7e6d9248613cc8d8a54fcc672b0f46ca112e0e9",
+        "events.json": "f4033f4c670610051880f05833568b5a3119a8a52b5ea670dba44e14e59520ac",
+        "pose.csv": "b4bc7ac38d230b6a9134f233b84a3dea3d5a45ce8ba629acb82aeace184eead9",
+        "energy.csv": "5bd1bb034c03f7e4ffdf57632c7c162f80107ad8f1020e3b02bf235eb9f26357",
+        "captures.json": "a7c903a89379e011f8e8fc44c4deea8926529d810ec5fe0ef76d36719c097aa3",
+        "effective-fixture.json": "e10846761752b6393430f036fbcf417488e85447a44ae7959baeb6a6d96a648e"
+      }
+    },
+    "restored": {
+      "directory": "restored-01",
+      "regime": "sustained",
+      "slow_side": "left",
+      "source": "served",
+      "route": "bypass",
+      "side": "right",
+      "wait_s": 0.0,
+      "bay_s": 45.640000000000015,
+      "delivery_s": 226.882,
+      "modeled_wh": 0.6340136912475475,
+      "pallet_clearance_m": 0.19052818660123438,
+      "minimum_soc": 0.771609311908,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "detour_in",
+        "detour_out",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 328,
+      "expiry_observed": true,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": {
+          "direct": {
+            "seconds": 68.3181381225586,
+            "upper_s": 110.05695724487305
+          }
+        },
+        "bay": {
+          "left": {
+            "seconds": 44.96627426147461,
+            "upper_s": 51.06227493286133
+          },
+          "right": {
+            "seconds": 0.0,
+            "upper_s": 6.096000671386719
+          }
+        }
+      },
+      "fallback_reasons": {},
+      "latency_ms": {
+        "aisle": 80.05028404295444,
+        "bay": 116.3702579215169
+      },
+      "evidence_sha256": {
+        "task-request.json": "28bd0eeb1b3d1d0b1921e67e353da9e1434bef9ac982370d2a350e7f03791a6e",
+        "dispatch.json": "c50953f48b1a2e7bb88628780eb65a128ecb549eae8908b30ed4462ea870cb1c",
+        "decisions.json": "c50665dc56e8b46790d8d41ca60ad3b18a1eccba67c62694766d41dfd5618835",
+        "bay-plan.json": "343990153f0aac42f7f24fbb7aecd32417250fdaa8086e6cfd7903e5c0a6d7e2",
+        "events.json": "630b6a55ed0f77e7bfb618ec1444a5bbcc3bbbf7a5d4cd8ce69035d07d0addaf",
+        "pose.csv": "06d12b9dd383c4004e12a82518c996a2d097c2adcfe1a2129ada53b9417216f4",
+        "energy.csv": "166cefed87e9b25484b85e55d17c0f8c87196e971dea4565fcb71ee0edaf3023",
+        "captures.json": "02c943a932f5cd2d810467d5b51c22afc3221d3c36b9f7f7bd903fe19acae32d",
+        "effective-fixture.json": "e10846761752b6393430f036fbcf417488e85447a44ae7959baeb6a6d96a648e"
+      }
+    },
+    "script-direct-left": {
+      "directory": "script-direct-left-01",
+      "regime": "quiet",
+      "slow_side": "left",
+      "source": "scripted",
+      "route": "direct",
+      "side": "left",
+      "wait_s": 0.0,
+      "bay_s": 75.53800000000001,
+      "delivery_s": 205.734,
+      "modeled_wh": 0.5736399991235769,
+      "pallet_clearance_m": 0.13094535279950903,
+      "minimum_soc": 0.774124927725,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 164,
+      "changed_free_cells": 328,
+      "expiry_observed": true,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": {
+          "direct": {
+            "seconds": 0.0,
+            "upper_s": 0.0
+          }
+        },
+        "bay": {
+          "left": {
+            "seconds": 0.0,
+            "upper_s": 0.0
+          },
+          "right": {
+            "seconds": 45.0,
+            "upper_s": 45.0
+          }
+        }
+      },
+      "fallback_reasons": {},
+      "latency_ms": {},
+      "evidence_sha256": {
+        "task-request.json": "aaa44b462b3fa237b0519ba9ad82b7a818aa89f5f244db53534a059f97564e62",
+        "dispatch.json": "ed6cc0dca832d3dea0da44b3f861318727477d768365fb2931bbf450332695fd",
+        "decisions.json": "d22aff592ebfc58686857d776725f6b173fb361933ca07975592d246a32072b0",
+        "bay-plan.json": "966ce13a3cf0460e8eb39e68b19ed14b6ce53c158a1b61debe45c686fca6909e",
+        "events.json": "830526d0e6149833708b60dd693f58d8935ce32c12ddd9ebc187f93f237dd475",
+        "pose.csv": "c0955f71fe4fae535862f3ff82772a3aa9407de4a3cb1051214d6fde236015d0",
+        "energy.csv": "7c5bad034c6555b0f96e3668aea80c7ff43c9a92da630675a36aa002fa19b903",
+        "captures.json": "2f064c2515f861bae232efebfbee360b7976b3ba2aad553d2de6c8777b95ece3",
+        "effective-fixture.json": "fe548fb6762402fd168153aa4def7a799826864ab25d73bf7695ec1e29688cfe"
+      }
+    },
+    "script-bypass-right": {
+      "directory": "script-bypass-right-01",
+      "regime": "quiet",
+      "slow_side": "left",
+      "source": "scripted",
+      "route": "bypass",
+      "side": "right",
+      "wait_s": 0.0,
+      "bay_s": 44.93600000000001,
+      "delivery_s": 225.088,
+      "modeled_wh": 0.629038927607149,
+      "pallet_clearance_m": 0.19046063166886484,
+      "minimum_soc": 0.771816379026,
+      "rmf_task": "compose.dispatch-0",
+      "rmf_reached": [
+        "fork",
+        "detour_in",
+        "detour_out",
+        "rejoin",
+        "bay_entry",
+        "arrival"
+      ],
+      "nav2_points": 170,
+      "changed_free_cells": 328,
+      "expiry_observed": true,
+      "geometric_map_restored": true,
+      "forecasts": {
+        "aisle": {
+          "direct": {
+            "seconds": 120.0,
+            "upper_s": 120.0
+          }
+        },
+        "bay": {
+          "left": {
+            "seconds": 45.0,
+            "upper_s": 45.0
+          },
+          "right": {
+            "seconds": 0.0,
+            "upper_s": 0.0
+          }
+        }
+      },
+      "fallback_reasons": {},
+      "latency_ms": {},
+      "evidence_sha256": {
+        "task-request.json": "e2da540abfc7b653d9612b031e36838e82acca58769907ce66acd84818822329",
+        "dispatch.json": "7b62354fa07abf1379470e5764d4aaa7cbf05a869ec9266e7560ad5721d36901",
+        "decisions.json": "f840a26ecb1a46447d71408d1cf08d151b94c40807ed6ee62284668ae3ec5b04",
+        "bay-plan.json": "343990153f0aac42f7f24fbb7aecd32417250fdaa8086e6cfd7903e5c0a6d7e2",
+        "events.json": "11a4a3b191520a48513edee7c1e139b4edc32720f7f54bde2214afb30f5225e0",
+        "pose.csv": "ca7f7cfbb671a7d446df87ac837e472b4321c5a47f64b9c91d4b15ff14f6bf47",
+        "energy.csv": "db57b3dba9680749cb4e7de16172da2c6d0dbbd1a2616ca6b14eea2b3d9aca55",
+        "captures.json": "57db08608458e0677042f14e6f3b0affeea72cae5137a306e4dc1ccdf81f0d93",
+        "effective-fixture.json": "fe548fb6762402fd168153aa4def7a799826864ab25d73bf7695ec1e29688cfe"
+      }
+    }
+  }
+}

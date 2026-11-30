@@ -1,0 +1,666 @@
+{
+  "blocks": {
+    "later_test": {
+      "aisle": {
+        "policies": {
+          "v2": {
+            "mean_cost": 0.5715505432938188,
+            "mean_regret": 0.0011923962865235784,
+            "cheapest_actions": 97,
+            "mean_duration_s": 204.9485,
+            "minimum_soc": 0.771139865305,
+            "minimum_pallet_clearance_m": 0.16661207400645367,
+            "deadline_misses": 0,
+            "forecast_mae_s": 10.454438315497505,
+            "group_upper_coverage": 1
+          },
+          "heads_only": {
+            "mean_cost": 0.5723333637346347,
+            "mean_regret": 0.0019752167273393924,
+            "cheapest_actions": 94,
+            "mean_duration_s": 205.20562962962964,
+            "minimum_soc": 0.772082942185,
+            "minimum_pallet_clearance_m": 0.16661207400645367,
+            "deadline_misses": 0,
+            "forecast_mae_s": 9.45242709418138,
+            "group_upper_coverage": 0.9629629629629629
+          },
+          "telemetry": {
+            "mean_cost": 0.6247291592466021,
+            "mean_regret": 0.05437101223930678,
+            "cheapest_actions": 62,
+            "mean_duration_s": 224.27872222222223,
+            "minimum_soc": 0.763013238405,
+            "minimum_pallet_clearance_m": 0.1662639737267787,
+            "deadline_misses": 0,
+            "forecast_mae_s": 44.830904731044065,
+            "group_upper_coverage": 1
+          },
+          "vision": {
+            "mean_cost": 0.5723333637346347,
+            "mean_regret": 0.0019752167273393924,
+            "cheapest_actions": 94,
+            "mean_duration_s": 205.20562962962964,
+            "minimum_soc": 0.772082942185,
+            "minimum_pallet_clearance_m": 0.16661207400645367,
+            "deadline_misses": 0,
+            "forecast_mae_s": 18.192125969462925,
+            "group_upper_coverage": 0.9814814814814815
+          },
+          "v1": {
+            "mean_cost": 0.5718767046225911,
+            "mean_regret": 0.001518557615295783,
+            "cheapest_actions": 95,
+            "mean_duration_s": 205.05185185185186,
+            "minimum_soc": 0.771156253042,
+            "minimum_pallet_clearance_m": 0.16661207400645367,
+            "deadline_misses": 0,
+            "forecast_mae_s": 10.461193913662875,
+            "group_upper_coverage": 0.9814814814814815
+          },
+          "local_queue": {
+            "mean_cost": 0.6247291592466021,
+            "mean_regret": 0.05437101223930678,
+            "cheapest_actions": 62,
+            "mean_duration_s": 224.27872222222223,
+            "minimum_soc": 0.763013238405,
+            "minimum_pallet_clearance_m": 0.1662639737267787,
+            "deadline_misses": 0
+          },
+          "shortest": {
+            "mean_cost": 0.6247291592466021,
+            "mean_regret": 0.05437101223930678,
+            "cheapest_actions": 62,
+            "mean_duration_s": 224.27872222222223,
+            "minimum_soc": 0.763013238405,
+            "minimum_pallet_clearance_m": 0.1662639737267787,
+            "deadline_misses": 0
+          },
+          "earliest_arrival": {
+            "mean_cost": 0.5715505432938188,
+            "mean_regret": 0.0011923962865235784,
+            "cheapest_actions": 97,
+            "mean_duration_s": 204.9485,
+            "minimum_soc": 0.771139865305,
+            "minimum_pallet_clearance_m": 0.16661207400645367,
+            "deadline_misses": 0
+          }
+        },
+        "versus_v2": {
+          "heads_only": {
+            "mean_gain": 0.0007828204408158138,
+            "ci95": [
+              -0.0007180444524988984,
+              0.0024483775084566386
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 7
+          },
+          "telemetry": {
+            "mean_gain": 0.053178615952783205,
+            "ci95": [
+              0.045526257580104604,
+              0.061098651055760636
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 53
+          },
+          "vision": {
+            "mean_gain": 0.0007828204408158138,
+            "ci95": [
+              -0.0007180444524988984,
+              0.0024483775084566386
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 7
+          },
+          "v1": {
+            "mean_gain": 0.00032616132877220466,
+            "ci95": [
+              -0.001000609999871187,
+              0.0018661770782649652
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 6
+          },
+          "local_queue": {
+            "mean_gain": 0.053178615952783205,
+            "ci95": [
+              0.045526257580104604,
+              0.061098651055760636
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 53
+          },
+          "shortest": {
+            "mean_gain": 0.053178615952783205,
+            "ci95": [
+              0.045526257580104604,
+              0.061098651055760636
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 53
+          },
+          "earliest_arrival": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 54,
+            "pairs": 108,
+            "changed": 0
+          }
+        }
+      },
+      "bay": {
+        "policies": {
+          "v2": {
+            "mean_cost": 46.102785714285716,
+            "mean_regret": 0.0,
+            "cheapest_actions": 56,
+            "mean_duration_s": 52.77010714285714,
+            "minimum_soc": 0.79199348361,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0,
+            "forecast_mae_s": 3.453478631652875,
+            "group_upper_coverage": 0.8928571428571429
+          },
+          "heads_only": {
+            "mean_cost": 46.102785714285716,
+            "mean_regret": 0.0,
+            "cheapest_actions": 56,
+            "mean_duration_s": 52.77010714285714,
+            "minimum_soc": 0.79199348361,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0,
+            "forecast_mae_s": 2.9035965534588155,
+            "group_upper_coverage": 0.9285714285714286
+          },
+          "telemetry": {
+            "mean_cost": 65.98828571428571,
+            "mean_regret": 19.8855,
+            "cheapest_actions": 28,
+            "mean_duration_s": 72.64835714285715,
+            "minimum_soc": 0.786228620105,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0,
+            "forecast_mae_s": 19.878923693179136,
+            "group_upper_coverage": 0.8928571428571429
+          },
+          "vision": {
+            "mean_cost": 46.102785714285716,
+            "mean_regret": 0.0,
+            "cheapest_actions": 56,
+            "mean_duration_s": 52.77010714285714,
+            "minimum_soc": 0.79199348361,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0,
+            "forecast_mae_s": 5.991653085592718,
+            "group_upper_coverage": 0.8928571428571429
+          },
+          "v1": {
+            "mean_cost": 46.102785714285716,
+            "mean_regret": 0.0,
+            "cheapest_actions": 56,
+            "mean_duration_s": 52.77010714285714,
+            "minimum_soc": 0.79199348361,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0,
+            "forecast_mae_s": 3.5183338834134963,
+            "group_upper_coverage": 0.8214285714285714
+          },
+          "visible_marker": {
+            "mean_cost": 46.102785714285716,
+            "mean_regret": 0.0,
+            "cheapest_actions": 56,
+            "mean_duration_s": 52.77010714285714,
+            "minimum_soc": 0.79199348361,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0
+          },
+          "fixed_right": {
+            "mean_cost": 66.19578571428572,
+            "mean_regret": 20.093,
+            "cheapest_actions": 28,
+            "mean_duration_s": 72.86025000000001,
+            "minimum_soc": 0.786228620105,
+            "minimum_pallet_clearance_m": 0.13734566477400473,
+            "deadline_misses": 0
+          }
+        },
+        "versus_v2": {
+          "heads_only": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 28,
+            "pairs": 56,
+            "changed": 0
+          },
+          "telemetry": {
+            "mean_gain": 19.8855,
+            "ci95": [
+              18.858998214285716,
+              20.937185714285715
+            ],
+            "groups": 28,
+            "pairs": 56,
+            "changed": 28
+          },
+          "vision": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 28,
+            "pairs": 56,
+            "changed": 0
+          },
+          "v1": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 28,
+            "pairs": 56,
+            "changed": 0
+          },
+          "visible_marker": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 28,
+            "pairs": 56,
+            "changed": 0
+          },
+          "fixed_right": {
+            "mean_gain": 20.093,
+            "ci95": [
+              19.07269910714286,
+              21.133838392857143
+            ],
+            "groups": 28,
+            "pairs": 56,
+            "changed": 28
+          }
+        },
+        "clear_controls": {
+          "mean_gain": 0.0340000000000012,
+          "ci95": [
+            -0.0070017857142851084,
+            0.07500178571428702
+          ],
+          "groups": 28,
+          "pairs": 28,
+          "changed": 9
+        }
+      }
+    },
+    "early_regression": {
+      "aisle": {
+        "policies": {
+          "v2": {
+            "mean_cost": 0.5443283257693642,
+            "mean_regret": 0.000997002036555014,
+            "cheapest_actions": 114,
+            "mean_duration_s": 195.25068333333334,
+            "minimum_soc": 0.771168771382,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0,
+            "forecast_mae_s": 10.036788220206896,
+            "group_upper_coverage": 0.9833333333333333
+          },
+          "heads_only": {
+            "mean_cost": 0.545219756310647,
+            "mean_regret": 0.0018884325778377592,
+            "cheapest_actions": 111,
+            "mean_duration_s": 195.55576666666667,
+            "minimum_soc": 0.771168771382,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0,
+            "forecast_mae_s": 8.04551183283329,
+            "group_upper_coverage": 0.95
+          },
+          "telemetry": {
+            "mean_cost": 0.5702115952842223,
+            "mean_regret": 0.02688027155141303,
+            "cheapest_actions": 88,
+            "mean_duration_s": 204.65135,
+            "minimum_soc": 0.76314819421,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0,
+            "forecast_mae_s": 31.01620574792226,
+            "group_upper_coverage": 1
+          },
+          "vision": {
+            "mean_cost": 0.5448402647592882,
+            "mean_regret": 0.0015089410264789679,
+            "cheapest_actions": 114,
+            "mean_duration_s": 195.39683333333332,
+            "minimum_soc": 0.772096190356,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0,
+            "forecast_mae_s": 14.336251044273377,
+            "group_upper_coverage": 0.9833333333333333
+          },
+          "v1": {
+            "mean_cost": 0.5444922414360187,
+            "mean_regret": 0.0011609177032095416,
+            "cheapest_actions": 114,
+            "mean_duration_s": 195.297,
+            "minimum_soc": 0.771313582419,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0,
+            "forecast_mae_s": 8.573700524866581,
+            "group_upper_coverage": 0.9833333333333333
+          },
+          "local_queue": {
+            "mean_cost": 0.5702115952842223,
+            "mean_regret": 0.02688027155141303,
+            "cheapest_actions": 88,
+            "mean_duration_s": 204.65135,
+            "minimum_soc": 0.76314819421,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0
+          },
+          "shortest": {
+            "mean_cost": 0.5702115952842223,
+            "mean_regret": 0.02688027155141303,
+            "cheapest_actions": 88,
+            "mean_duration_s": 204.65135,
+            "minimum_soc": 0.76314819421,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0
+          },
+          "earliest_arrival": {
+            "mean_cost": 0.5443283257693642,
+            "mean_regret": 0.000997002036555014,
+            "cheapest_actions": 114,
+            "mean_duration_s": 195.25068333333334,
+            "minimum_soc": 0.771168771382,
+            "minimum_pallet_clearance_m": 0.16594187461121257,
+            "deadline_misses": 0
+          }
+        },
+        "versus_v2": {
+          "heads_only": {
+            "mean_gain": 0.000891430541282745,
+            "ci95": [
+              -0.0003275634524248542,
+              0.002542150621283543
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 5
+          },
+          "telemetry": {
+            "mean_gain": 0.025883269514858018,
+            "ci95": [
+              0.02064558614522949,
+              0.031269107873302754
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 26
+          },
+          "vision": {
+            "mean_gain": 0.0005119389899239537,
+            "ci95": [
+              -0.0014414223429812503,
+              0.0026402301197650797
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 12
+          },
+          "v1": {
+            "mean_gain": 0.00016391566665452755,
+            "ci95": [
+              -0.001158973080037215,
+              0.0016507200800007977
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 4
+          },
+          "local_queue": {
+            "mean_gain": 0.025883269514858018,
+            "ci95": [
+              0.02064558614522949,
+              0.031269107873302754
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 26
+          },
+          "shortest": {
+            "mean_gain": 0.025883269514858018,
+            "ci95": [
+              0.02064558614522949,
+              0.031269107873302754
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 26
+          },
+          "earliest_arrival": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 60,
+            "pairs": 120,
+            "changed": 0
+          }
+        }
+      },
+      "bay": {
+        "policies": {
+          "v2": {
+            "mean_cost": 46.113952380952384,
+            "mean_regret": 0.0,
+            "cheapest_actions": 84,
+            "mean_duration_s": 52.781142857142854,
+            "minimum_soc": 0.791986302032,
+            "minimum_pallet_clearance_m": 0.1327461013438655,
+            "deadline_misses": 0,
+            "forecast_mae_s": 3.8676336785900363,
+            "group_upper_coverage": 0.9047619047619048
+          },
+          "heads_only": {
+            "mean_cost": 46.113952380952384,
+            "mean_regret": 0.0,
+            "cheapest_actions": 84,
+            "mean_duration_s": 52.781142857142854,
+            "minimum_soc": 0.791986302032,
+            "minimum_pallet_clearance_m": 0.1327461013438655,
+            "deadline_misses": 0,
+            "forecast_mae_s": 3.254274508222893,
+            "group_upper_coverage": 0.9523809523809523
+          },
+          "telemetry": {
+            "mean_cost": 65.47069047619048,
+            "mean_regret": 19.356738095238097,
+            "cheapest_actions": 42,
+            "mean_duration_s": 72.14390476190476,
+            "minimum_soc": 0.786254485687,
+            "minimum_pallet_clearance_m": 0.133413715683514,
+            "deadline_misses": 0,
+            "forecast_mae_s": 19.347601367681776,
+            "group_upper_coverage": 0.9285714285714286
+          },
+          "vision": {
+            "mean_cost": 46.113952380952384,
+            "mean_regret": 0.0,
+            "cheapest_actions": 84,
+            "mean_duration_s": 52.781142857142854,
+            "minimum_soc": 0.791986302032,
+            "minimum_pallet_clearance_m": 0.1327461013438655,
+            "deadline_misses": 0,
+            "forecast_mae_s": 6.358866760141349,
+            "group_upper_coverage": 0.8809523809523809
+          },
+          "v1": {
+            "mean_cost": 46.113952380952384,
+            "mean_regret": 0.0,
+            "cheapest_actions": 84,
+            "mean_duration_s": 52.781142857142854,
+            "minimum_soc": 0.791986302032,
+            "minimum_pallet_clearance_m": 0.1327461013438655,
+            "deadline_misses": 0,
+            "forecast_mae_s": 3.521454428247775,
+            "group_upper_coverage": 0.9047619047619048
+          },
+          "visible_marker": {
+            "mean_cost": 46.113952380952384,
+            "mean_regret": 0.0,
+            "cheapest_actions": 84,
+            "mean_duration_s": 52.781142857142854,
+            "minimum_soc": 0.791986302032,
+            "minimum_pallet_clearance_m": 0.1327461013438655,
+            "deadline_misses": 0
+          },
+          "fixed_right": {
+            "mean_cost": 65.67352380952381,
+            "mean_regret": 19.559571428571427,
+            "cheapest_actions": 42,
+            "mean_duration_s": 72.3442380952381,
+            "minimum_soc": 0.786254485687,
+            "minimum_pallet_clearance_m": 0.1327461013438655,
+            "deadline_misses": 0
+          }
+        },
+        "versus_v2": {
+          "heads_only": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 42,
+            "pairs": 84,
+            "changed": 0
+          },
+          "telemetry": {
+            "mean_gain": 19.356738095238097,
+            "ci95": [
+              18.52225595238095,
+              20.210823809523806
+            ],
+            "groups": 42,
+            "pairs": 84,
+            "changed": 42
+          },
+          "vision": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 42,
+            "pairs": 84,
+            "changed": 0
+          },
+          "v1": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 42,
+            "pairs": 84,
+            "changed": 0
+          },
+          "visible_marker": {
+            "mean_gain": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "groups": 42,
+            "pairs": 84,
+            "changed": 0
+          },
+          "fixed_right": {
+            "mean_gain": 19.55957142857143,
+            "ci95": [
+              18.727547023809525,
+              20.41279642857143
+            ],
+            "groups": 42,
+            "pairs": 84,
+            "changed": 42
+          }
+        },
+        "clear_controls": {
+          "mean_gain": 0.022999999999999347,
+          "ci95": [
+            -0.0017619047619059044,
+            0.04871428571428503
+          ],
+          "groups": 42,
+          "pairs": 42,
+          "changed": 16
+        }
+      }
+    }
+  },
+  "release": {
+    "aisle": {
+      "checks": {
+        "practical_gain": false,
+        "positive_interval": false,
+        "early_regression": true,
+        "completed_choices_meet_constraints": true
+      },
+      "passes_numeric_gates": false
+    },
+    "bay": {
+      "checks": {
+        "practical_gain": false,
+        "positive_interval": false,
+        "early_regression": true,
+        "completed_choices_meet_constraints": true
+      },
+      "passes_numeric_gates": false
+    }
+  },
+  "thresholds": {
+    "minimum_v2_gain": {
+      "mean_route_regret_wh": 0.025,
+      "mean_bay_time_s": 5.0
+    },
+    "maximum_early_regression": {
+      "mean_route_regret_wh": 0.01,
+      "mean_bay_time_s": 2.0
+    },
+    "later_confidence": 0.95,
+    "interval_unit": {
+      "aisle": "schedule",
+      "bay": "layout"
+    },
+    "maximum_reserve_clearance_or_collision_violations": 0,
+    "shortest_route_comparison": {
+      "minimum_mean_wh_reduction_fraction": 0.05,
+      "maximum_mean_time_increase_fraction": 0.1
+    }
+  },
+  "shortest_route_benchmark": {
+    "mean_wh_reduction_fraction": 0.0851226730266833,
+    "mean_time_increase_fraction": -0.08618839108183096
+  }
+}

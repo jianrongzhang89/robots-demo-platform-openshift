@@ -1,0 +1,33 @@
+{
+  "version": "warehouse-mission-learning-v1",
+  "payload_kg": 0.5,
+  "speed_mps": 0.10,
+  "slow_speed_mps": 0.035,
+  "slow_zone_x_m": [13.15, 15.40],
+  "slow_zone_inner_y_m": 0.28,
+  "auxiliary_w": 10.0,
+  "efficiency": 0.60,
+  "dispatch_s": 15.0,
+  "nodes": {
+    "loading": [0, 0], "fork": [2, 0], "detour_in": [2, 2],
+    "detour_out": [12, 2], "rejoin": [12, 0], "bay_entry": [12.65, 0],
+    "left_in": [13.65, 0.72], "left_out": [15.25, 0.72],
+    "right_in": [13.65, -0.72], "right_out": [15.25, -0.72],
+    "arrival": [16.35, 0]
+  },
+  "routes": {
+    "direct": ["loading", "fork", "rejoin", "bay_entry"],
+    "bypass": ["loading", "fork", "detour_in", "detour_out", "rejoin", "bay_entry"],
+    "bay_reset": ["rejoin", "bay_entry"]
+  },
+  "crossings_x_m": [5.0, 9.0],
+  "stop_line_offset_m": 0.75,
+  "cart_park_y_m": -1.3,
+  "busy_release_after_dispatch_s": [160, 188],
+  "release_jitter_s": 5,
+  "pallet": {"center": [14.45, 0], "size": [1.40, 0.54, 0.44]},
+  "robot_envelope_radius_m": 0.24,
+  "fixed_camera_pose_xyzrpy": [7, 0, 8, 0, 1.57079632679, 1.57079632679],
+  "image_size": [320, 240],
+  "camera_hz": 4
+}

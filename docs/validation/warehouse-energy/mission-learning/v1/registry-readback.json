@@ -1,0 +1,54 @@
+{
+  "endpoint": "https://warehouse-mission-registry-rest.apps.ai-dev02.kni.syseng.devcluster.openshift.com/api/model_registry/v1alpha3",
+  "model": {
+    "createTimeSinceEpoch": "1796064569163",
+    "customProperties": {},
+    "description": "Simulated crossing wait and bay traversal cost from robot camera and telemetry.",
+    "id": "1",
+    "lastUpdateTimeSinceEpoch": "1796064569163",
+    "name": "warehouse-mission-cost",
+    "state": "LIVE"
+  },
+  "version": {
+    "createTimeSinceEpoch": "1796064569192",
+    "customProperties": {
+      "code_sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "6921b1013239fd4fbbb4bb5e6a36b5b0567081ee50817cabd527358af3cff281"
+      },
+      "dataset_sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "865c80794160427c6513a9bb4f2c15ff4dbcd706397e145d102453dec7105ee9"
+      },
+      "image": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869"
+      },
+      "pipeline_run": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "b15d54bf-1041-4999-8ba5-e0c04c76dc1c"
+      }
+    },
+    "id": "2",
+    "lastUpdateTimeSinceEpoch": "1796064569192",
+    "name": "v1-6a31e8c79a00",
+    "registeredModelId": "1",
+    "state": "LIVE"
+  },
+  "artifact": {
+    "artifactType": "model-artifact",
+    "createTimeSinceEpoch": "1796064569224",
+    "customProperties": {
+      "sha256": {
+        "metadataType": "MetadataStringValue",
+        "string_value": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897"
+      }
+    },
+    "id": "1",
+    "lastUpdateTimeSinceEpoch": "1796064569224",
+    "modelFormatName": "PyTorch",
+    "modelFormatVersion": "1",
+    "name": "checkpoint-6a31e8c79a00",
+    "uri": "s3://warehouse-missions/mission-learning/models/6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897/v1.pt"
+  }
+}

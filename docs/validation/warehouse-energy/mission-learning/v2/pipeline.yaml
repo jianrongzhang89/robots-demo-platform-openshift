@@ -1,0 +1,297 @@
+# PIPELINE DEFINITION
+# Name: warehouse-mission-adaptation
+# Inputs:
+#    dataset: str
+components:
+  comp-stage-task:
+    executorLabel: exec-stage-task
+    inputDefinitions:
+      parameters:
+        dataset:
+          parameterType: STRING
+        run:
+          parameterType: STRING
+        stage:
+          parameterType: STRING
+  comp-stage-task-2:
+    executorLabel: exec-stage-task-2
+    inputDefinitions:
+      parameters:
+        dataset:
+          parameterType: STRING
+        run:
+          parameterType: STRING
+        stage:
+          parameterType: STRING
+  comp-stage-task-3:
+    executorLabel: exec-stage-task-3
+    inputDefinitions:
+      parameters:
+        dataset:
+          parameterType: STRING
+        run:
+          parameterType: STRING
+        stage:
+          parameterType: STRING
+  comp-stage-task-4:
+    executorLabel: exec-stage-task-4
+    inputDefinitions:
+      parameters:
+        dataset:
+          parameterType: STRING
+        run:
+          parameterType: STRING
+        stage:
+          parameterType: STRING
+deploymentSpec:
+  executors:
+    exec-stage-task:
+      container:
+        args:
+        - adaptation
+        - '{{$.inputs.parameters[''stage'']}}'
+        - '{{$.inputs.parameters[''dataset'']}}'
+        - '{{$.inputs.parameters[''run'']}}'
+        - 26d54cba0641ae55f92ebd4fb1b124cd0cc4b02cb5438e5d1c9ed6dcd80aeb3e
+        - registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        command:
+        - python
+        - /opt/mission/v2_tasks.py
+        image: registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        resources:
+          cpuLimit: 4.0
+          cpuRequest: 0.25
+          memoryLimit: 6.442450944
+          memoryRequest: 0.805306368
+          resourceCpuLimit: '4'
+          resourceCpuRequest: 250m
+          resourceMemoryLimit: 6Gi
+          resourceMemoryRequest: 768Mi
+    exec-stage-task-2:
+      container:
+        args:
+        - adaptation
+        - '{{$.inputs.parameters[''stage'']}}'
+        - '{{$.inputs.parameters[''dataset'']}}'
+        - '{{$.inputs.parameters[''run'']}}'
+        - 26d54cba0641ae55f92ebd4fb1b124cd0cc4b02cb5438e5d1c9ed6dcd80aeb3e
+        - registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        command:
+        - python
+        - /opt/mission/v2_tasks.py
+        image: registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        resources:
+          cpuLimit: 4.0
+          cpuRequest: 0.25
+          memoryLimit: 6.442450944
+          memoryRequest: 0.805306368
+          resourceCpuLimit: '4'
+          resourceCpuRequest: 250m
+          resourceMemoryLimit: 6Gi
+          resourceMemoryRequest: 768Mi
+    exec-stage-task-3:
+      container:
+        args:
+        - adaptation
+        - '{{$.inputs.parameters[''stage'']}}'
+        - '{{$.inputs.parameters[''dataset'']}}'
+        - '{{$.inputs.parameters[''run'']}}'
+        - 26d54cba0641ae55f92ebd4fb1b124cd0cc4b02cb5438e5d1c9ed6dcd80aeb3e
+        - registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        command:
+        - python
+        - /opt/mission/v2_tasks.py
+        image: registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        resources:
+          cpuLimit: 4.0
+          cpuRequest: 0.25
+          memoryLimit: 6.442450944
+          memoryRequest: 0.805306368
+          resourceCpuLimit: '4'
+          resourceCpuRequest: 250m
+          resourceMemoryLimit: 6Gi
+          resourceMemoryRequest: 768Mi
+    exec-stage-task-4:
+      container:
+        args:
+        - adaptation
+        - '{{$.inputs.parameters[''stage'']}}'
+        - '{{$.inputs.parameters[''dataset'']}}'
+        - '{{$.inputs.parameters[''run'']}}'
+        - 26d54cba0641ae55f92ebd4fb1b124cd0cc4b02cb5438e5d1c9ed6dcd80aeb3e
+        - registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        command:
+        - python
+        - /opt/mission/v2_tasks.py
+        image: registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        resources:
+          cpuLimit: 4.0
+          cpuRequest: 0.25
+          memoryLimit: 6.442450944
+          memoryRequest: 0.805306368
+          resourceCpuLimit: '4'
+          resourceCpuRequest: 250m
+          resourceMemoryLimit: 6Gi
+          resourceMemoryRequest: 768Mi
+pipelineInfo:
+  name: warehouse-mission-adaptation
+root:
+  dag:
+    tasks:
+      stage-task:
+        cachingOptions: {}
+        componentRef:
+          name: comp-stage-task
+        inputs:
+          parameters:
+            dataset:
+              componentInputParameter: dataset
+            run:
+              runtimeValue:
+                constant: '{{$.pipeline_job_uuid}}'
+            stage:
+              runtimeValue:
+                constant: validate
+        taskInfo:
+          name: Validate
+      stage-task-2:
+        cachingOptions: {}
+        componentRef:
+          name: comp-stage-task-2
+        dependentTasks:
+        - stage-task
+        inputs:
+          parameters:
+            dataset:
+              componentInputParameter: dataset
+            run:
+              runtimeValue:
+                constant: '{{$.pipeline_job_uuid}}'
+            stage:
+              runtimeValue:
+                constant: fit
+        taskInfo:
+          name: Fit
+      stage-task-3:
+        cachingOptions: {}
+        componentRef:
+          name: comp-stage-task-3
+        dependentTasks:
+        - stage-task-2
+        inputs:
+          parameters:
+            dataset:
+              componentInputParameter: dataset
+            run:
+              runtimeValue:
+                constant: '{{$.pipeline_job_uuid}}'
+            stage:
+              runtimeValue:
+                constant: calibrate
+        taskInfo:
+          name: Calibrate
+      stage-task-4:
+        cachingOptions: {}
+        componentRef:
+          name: comp-stage-task-4
+        dependentTasks:
+        - stage-task-3
+        inputs:
+          parameters:
+            dataset:
+              componentInputParameter: dataset
+            run:
+              runtimeValue:
+                constant: '{{$.pipeline_job_uuid}}'
+            stage:
+              runtimeValue:
+                constant: register
+        taskInfo:
+          name: Register
+  inputDefinitions:
+    parameters:
+      dataset:
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.16.1
+---
+platforms:
+  kubernetes:
+    deploymentSpec:
+      executors:
+        exec-stage-task:
+          configMapAsVolume:
+          - configMapName: mission-v2-code-26d54cba0641ae55
+            configMapNameParameter:
+              runtimeValue:
+                constant: mission-v2-code-26d54cba0641ae55
+            mountPath: /opt/mission
+            optional: false
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: AWS_ACCESS_KEY_ID
+              secretKey: accesskey
+            - envVar: AWS_SECRET_ACCESS_KEY
+              secretKey: secretkey
+            optional: false
+            secretName: mission-artifact-store
+            secretNameParameter:
+              runtimeValue:
+                constant: mission-artifact-store
+        exec-stage-task-2:
+          configMapAsVolume:
+          - configMapName: mission-v2-code-26d54cba0641ae55
+            configMapNameParameter:
+              runtimeValue:
+                constant: mission-v2-code-26d54cba0641ae55
+            mountPath: /opt/mission
+            optional: false
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: AWS_ACCESS_KEY_ID
+              secretKey: accesskey
+            - envVar: AWS_SECRET_ACCESS_KEY
+              secretKey: secretkey
+            optional: false
+            secretName: mission-artifact-store
+            secretNameParameter:
+              runtimeValue:
+                constant: mission-artifact-store
+        exec-stage-task-3:
+          configMapAsVolume:
+          - configMapName: mission-v2-code-26d54cba0641ae55
+            configMapNameParameter:
+              runtimeValue:
+                constant: mission-v2-code-26d54cba0641ae55
+            mountPath: /opt/mission
+            optional: false
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: AWS_ACCESS_KEY_ID
+              secretKey: accesskey
+            - envVar: AWS_SECRET_ACCESS_KEY
+              secretKey: secretkey
+            optional: false
+            secretName: mission-artifact-store
+            secretNameParameter:
+              runtimeValue:
+                constant: mission-artifact-store
+        exec-stage-task-4:
+          configMapAsVolume:
+          - configMapName: mission-v2-code-26d54cba0641ae55
+            configMapNameParameter:
+              runtimeValue:
+                constant: mission-v2-code-26d54cba0641ae55
+            mountPath: /opt/mission
+            optional: false
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: AWS_ACCESS_KEY_ID
+              secretKey: accesskey
+            - envVar: AWS_SECRET_ACCESS_KEY
+              secretKey: secretkey
+            optional: false
+            secretName: mission-artifact-store
+            secretNameParameter:
+              runtimeValue:
+                constant: mission-artifact-store

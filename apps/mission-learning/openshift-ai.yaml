@@ -1,0 +1,74 @@
+apiVersion: datasciencepipelinesapplications.opendatahub.io/v1
+kind: DataSciencePipelinesApplication
+metadata:
+  name: mission
+  namespace: warehouse-energy
+spec:
+  dspVersion: v2
+  podToPodTLS: true
+  apiServer:
+    deploy: true
+    enableOauth: true
+    cacheEnabled: false
+    enableSamplePipeline: false
+    resources: {requests: {cpu: 60m, memory: 256Mi}}
+  database:
+    mariaDB:
+      deploy: true
+      pvcSize: 3Gi
+      resources: {requests: {cpu: 60m, memory: 256Mi}}
+  objectStorage:
+    enableExternalRoute: false
+    minio:
+      deploy: true
+      bucket: warehouse-missions
+      image: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
+      pvcSize: 5Gi
+      s3CredentialsSecret: {secretName: mission-artifact-store, accessKey: accesskey, secretKey: secretkey}
+      resources: {requests: {cpu: 50m, memory: 256Mi}}
+  persistenceAgent:
+    deploy: true
+    resources: {requests: {cpu: 30m, memory: 120Mi}}
+  scheduledWorkflow:
+    deploy: true
+    resources: {requests: {cpu: 30m, memory: 120Mi}}
+  workflowController:
+    deploy: true
+    resources: {requests: {cpu: 50m, memory: 256Mi}}
+  mlmd:
+    deploy: true
+    grpc: {resources: {requests: {cpu: 40m, memory: 192Mi}}}
+    envoy: {resources: {requests: {cpu: 40m, memory: 128Mi}}}
+---
+apiVersion: modelregistry.opendatahub.io/v1beta1
+kind: ModelRegistry
+metadata:
+  name: warehouse-mission-registry
+  namespace: rhoai-model-registries
+spec:
+  postgres: {generateDeployment: true, sslMode: disable}
+  kubeRBACProxy: {serviceRoute: enabled}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: warehouse-mission-pipeline-registration
+  namespace: rhoai-model-registries
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: registry-user-warehouse-mission-registry}
+subjects:
+  - {kind: ServiceAccount, name: pipeline-runner-mission, namespace: warehouse-energy}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: warehouse-mission-pipeline-registration
+  namespace: rhoai-model-registries
+spec:
+  podSelector:
+    matchLabels: {app: warehouse-mission-registry, component: model-registry}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: warehouse-energy}}
+          podSelector: {matchLabels: {pipelines.kubeflow.org/v2_component: "true"}}
+      ports: [{port: 8443, protocol: TCP}]

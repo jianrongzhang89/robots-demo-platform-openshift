@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer deck · Mission replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#172e2d;font:16px/1.45 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:36px 24px}header{border-top:4px solid #087b70;padding-top:18px}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.045em;line-height:1.05;margin:0}h2{font-size:1.05rem;margin:0 0 12px}p{margin:10px 0 18px}.intro{max-width:750px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 14px}button{background:#fff;color:inherit;border:1px solid #78918d;border-radius:5px;padding:9px 15px;cursor:pointer;font:inherit}button[aria-pressed=true],#play{background:#194e49;color:white}button:focus-visible,input:focus-visible{outline:3px solid #2671ad;outline-offset:3px}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.panel{background:#fff;border:1px solid #cad5ca;border-radius:8px;padding:16px}canvas{display:block;width:100%;height:auto;background:#f6f8f5;border-radius:4px}.timeline{display:flex;align-items:center;gap:12px;margin-top:12px}input{width:100%;min-width:40px;accent-color:#147971}output{font-variant-numeric:tabular-nums;min-width:50px}img{display:block;width:100%;background:#53635d;border-radius:4px}small{display:block;color:#53635d;margin-top:7px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #d9dfd8;padding:8px 6px}th{font-weight:600}.v1{color:#925519}.v3{color:#007268}.results{margin-top:16px}#held{margin:6px 0 0} @media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:20px 12px}.panel{padding:12px}table{font-size:.88rem}}
+</style>
+<main>
+<header><h1>Learning the transfer deck</h1><p class="intro">Replay the same simulated warehouse delivery before and after fine-tuning. An empty robot can cross the deck quickly. With a load, the deck’s speed limit makes the shared lane faster.</p></header>
+<div class="controls" aria-label="Payload selection"><strong>Robot payload</strong><button id="empty" aria-pressed="true">Empty</button><button id="loaded" aria-pressed="false">0.5 kg</button></div>
+<div class="grid"><section class="panel"><h2>Driven paths</h2><canvas id="map" width="750" height="350" aria-label="Top-down replay of both robots passing the pallet"></canvas><div class="timeline"><button id="play">Play</button><input id="time" aria-label="Seconds since bay entry" type="range" step="0.1" value="0"><output id="clock"></output></div><small>Both clocks start at bay entry. Playback runs at 6× simulation time.</small></section>
+<section class="panel"><h2>Camera at bay entry</h2><img id="frame" alt="Recorded onboard view of the transfer deck and the shared lane"><small id="caption"></small><p id="forecast"></p></section></div>
+<section class="panel results"><h2>Complete deliveries</h2><table><thead><tr><th>Model</th><th>Bay path</th><th>Bay time</th><th>Delivery energy</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="panel results"><h2>Held-out layouts</h2><p id="held"></p></section>
+</main>
+<script type="application/json" id="recordings">__RECORDINGS__</script>
+<script>
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("recordings").textContent);
+const slider = byId("time");
+const ctx = byId("map").getContext("2d");
+const px = x => 38 + (x - 12.3) * 154;
+const py = y => 170 - y * 103;
+let runs = [];
+let animation = 0;
+let playing = false;
+let startTime = 0;
+let startValue = 0;
+
+function rectangle(x, y, width, height, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(px(x - width / 2), py(y + height / 2), width * 154, height * 103);
+}
+
+function line(points, color, width, dash) {
+  ctx.beginPath();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  points.forEach((point, index) => {
+    if (index === 0) ctx.moveTo(px(point[1]), py(point[2]));
+    else ctx.lineTo(px(point[1]), py(point[2]));
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function draw() {
+  const time = Number(slider.value);
+  const sign = runs[0].deck === "left" ? 1 : -1;
+  ctx.clearRect(0, 0, 750, 350);
+  const deckCenter = data.marker_x_m + 0.18;
+  rectangle(deckCenter, sign * 0.76, 1.9, 0.64, "#c5e7e6");
+  rectangle(deckCenter, -sign * 0.76, 1.9, 0.64, "#f5edcb");
+  rectangle(...data.pallet.center, ...data.pallet.size.slice(0, 2), "#5a625c");
+  ctx.fillStyle = "#374b45";
+  ctx.font = "17px system-ui";
+  ctx.fillText("Transfer deck", px(13.55), py(sign * 1.28));
+  ctx.fillText("Shared lane", px(13.55), py(-sign * 1.28));
+  for (const run of runs) {
+    const baseline = run.version === "v1";
+    const color = baseline ? "#a56321" : "#007268";
+    const traveled = run.trace.filter(point => point[0] <= time);
+    line(run.trace, baseline ? "#dfc9b3" : "#accbc3", 2, []);
+    line(traveled, color, baseline ? 5 : 3, baseline ? [] : [7, 4]);
+    const position = traveled.at(-1) || run.trace[0];
+    ctx.beginPath();
+    ctx.arc(px(position[1]), py(position[2]), baseline ? 9 : 5, 0, 2 * Math.PI);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  byId("clock").textContent = time.toFixed(1) + " s";
+}
+
+function stop() {
+  cancelAnimationFrame(animation);
+  playing = false;
+  byId("play").textContent = "Play";
+}
+
+function tick(now) {
+  if (!playing) return;
+  slider.value = Math.min(Number(slider.max), startValue + (now - startTime) * 0.006);
+  draw();
+  if (Number(slider.value) >= Number(slider.max)) stop();
+  else animation = requestAnimationFrame(tick);
+}
+
+function select(payload) {
+  stop();
+  runs = data.runs.filter(run => run.payload === payload);
+  slider.max = Math.ceil(Math.max(...runs.map(run => run.bay_s)));
+  slider.value = 0;
+  byId("empty").setAttribute("aria-pressed", String(payload === 0));
+  byId("loaded").setAttribute("aria-pressed", String(payload !== 0));
+  const [baseline, tuned] = runs;
+  byId("frame").src = "data:image/png;base64," + baseline.frame;
+  byId("caption").textContent = `V1 onboard RGB · ${baseline.cutoff_s.toFixed(1)} s · deck on the ${baseline.deck}`;
+  const shared = tuned.deck === "left" ? "right" : "left";
+  const extra = side => tuned.predictions[side].seconds.toFixed(1);
+  byId("forecast").textContent = `At bay entry, v3 predicted ${extra(tuned.deck)} s of extra travel time on the deck and ${extra(shared)} s in the shared lane, relative to a clear passage.`;
+  const rows = byId("rows");
+  rows.replaceChildren();
+  for (const run of runs) {
+    const row = rows.insertRow();
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.className = run.version;
+    name.textContent = run.version === "v1" ? "V1 · baseline" : "V3 · fine-tuned";
+    row.append(name);
+    const surface = run.side === run.deck ? "deck" : "shared lane";
+    row.insertCell().textContent = `${run.side} / ${surface}`;
+    row.insertCell().textContent = run.bay_s.toFixed(1) + " s";
+    row.insertCell().textContent = run.modeled_wh.toFixed(3) + " modeled Wh";
+  }
+  draw();
+}
+
+byId("empty").onclick = () => select(0);
+byId("loaded").onclick = () => select(0.5);
+byId("play").onclick = () => {
+  if (playing) return stop();
+  if (Number(slider.value) >= Number(slider.max)) slider.value = 0;
+  playing = true;
+  byId("play").textContent = "Pause";
+  startTime = performance.now();
+  startValue = Number(slider.value);
+  animation = requestAnimationFrame(tick);
+};
+slider.oninput = () => {
+  stop();
+  draw();
+};
+
+const {groups, pairs, models, gain_s, ci95_s} = data.score;
+const interval = ci95_s.map(n => n.toFixed(1)).join(" to ");
+byId("held").textContent = [
+  `Across ${groups} new layouts with two payloads each, v1 chose the faster path ${models.v1.correct} of ${pairs} times and v3 chose it ${models.v3.correct} times.`,
+  `Mean bay time fell from ${models.v1.mean_s.toFixed(1)} s to ${models.v3.mean_s.toFixed(1)} s, a saving of ${gain_s.toFixed(1)} s (paired 95% interval ${interval} s).`,
+  `The camera-only model chose correctly ${models.vision.correct} times, telemetry-only ${models.telemetry.correct} times, and the programmed site rule ${models.site_rule.correct} times.`
+].join(" ");
+select(0);
+</script></html>

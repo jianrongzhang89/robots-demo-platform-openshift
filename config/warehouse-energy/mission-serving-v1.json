@@ -1,0 +1,56 @@
+{
+  "capacity_wh": 24.0,
+  "reserve_fraction": 0.2,
+  "deadline_s": 900,
+  "bay_budget_s": 49.71600000000001,
+  "payloads": {
+    "0.0": {
+      "direct_clear_wh": 0.48467339534523046,
+      "bypass_wh": 0.6261502608991839,
+      "idle_w": 10.0,
+      "queue_wait": {
+        "11": {
+          "seconds": 11.274000000000001,
+          "upper_s": 113.618
+        }
+      },
+      "unknown_wait": {
+        "seconds": 113.618,
+        "upper_s": 113.618
+      },
+      "clear_duration_s": {
+        "bypass": 224.782,
+        "direct": 174.284
+      },
+      "return_wh": 0.7642502608991839
+    },
+    "0.5": {
+      "direct_clear_wh": 0.4845489641587786,
+      "bypass_wh": 0.6259827523841514,
+      "idle_w": 10.0,
+      "queue_wait": {
+        "11": {
+          "seconds": 11.331999999999997,
+          "upper_s": 113.74600000000001
+        }
+      },
+      "unknown_wait": {
+        "seconds": 113.74600000000001,
+        "upper_s": 113.74600000000001
+      },
+      "clear_duration_s": {
+        "direct": 174.026,
+        "bypass": 224.586
+      },
+      "return_wh": 0.7640827523841514
+    }
+  },
+  "training_index_sha256": "d610687b8a12fefcda4aaf08df07e607ce2db744d20ab66e9dc72ec790a72abd",
+  "identity": {
+    "dataset_sha256": "865c80794160427c6513a9bb4f2c15ff4dbcd706397e145d102453dec7105ee9",
+    "model_sha256": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897",
+    "preprocessing_sha256": "04aa570473fe569d24adc8ad10ab1032321c68fed3be56687cd2c4ec03963833",
+    "uri": "s3://warehouse-missions/mission-learning/models/6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897/v1.pt",
+    "version": "v1-6a31e8c79a00"
+  }
+}

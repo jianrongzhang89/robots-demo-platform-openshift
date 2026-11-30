@@ -1,0 +1,84 @@
+# PIPELINE DEFINITION
+# Name: warehouse-transfer-deck-adapt
+# Inputs:
+#    dataset: str
+components:
+  comp-run-stage:
+    executorLabel: exec-run-stage
+    inputDefinitions:
+      parameters:
+        dataset:
+          parameterType: STRING
+        run:
+          parameterType: STRING
+deploymentSpec:
+  executors:
+    exec-run-stage:
+      container:
+        args:
+        - adapt
+        - '{{$.inputs.parameters[''dataset'']}}'
+        - '{{$.inputs.parameters[''run'']}}'
+        - 2483105fa51a84c11b22b0c7ef0c2bce666551abdb8496d7d79bfe60e5e0d663
+        - registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        command:
+        - python
+        - /opt/mission/deck_task.py
+        image: registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+        resources:
+          cpuLimit: 4.0
+          cpuRequest: 0.25
+          memoryLimit: 4.294967296
+          memoryRequest: 0.805306368
+          resourceCpuLimit: '4'
+          resourceCpuRequest: 250m
+          resourceMemoryLimit: 4Gi
+          resourceMemoryRequest: 768Mi
+pipelineInfo:
+  name: warehouse-transfer-deck-adapt
+root:
+  dag:
+    tasks:
+      run-stage:
+        cachingOptions: {}
+        componentRef:
+          name: comp-run-stage
+        inputs:
+          parameters:
+            dataset:
+              componentInputParameter: dataset
+            run:
+              runtimeValue:
+                constant: '{{$.pipeline_job_uuid}}'
+        taskInfo:
+          name: Fine-tune bay head and calibrate bounds
+  inputDefinitions:
+    parameters:
+      dataset:
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.16.1
+---
+platforms:
+  kubernetes:
+    deploymentSpec:
+      executors:
+        exec-run-stage:
+          configMapAsVolume:
+          - configMapName: mission-deck-code-2483105fa51a84c1
+            configMapNameParameter:
+              runtimeValue:
+                constant: mission-deck-code-2483105fa51a84c1
+            mountPath: /opt/mission
+            optional: false
+          secretAsEnv:
+          - keyToEnv:
+            - envVar: AWS_ACCESS_KEY_ID
+              secretKey: accesskey
+            - envVar: AWS_SECRET_ACCESS_KEY
+              secretKey: secretkey
+            optional: false
+            secretName: mission-artifact-store
+            secretNameParameter:
+              runtimeValue:
+                constant: mission-artifact-store

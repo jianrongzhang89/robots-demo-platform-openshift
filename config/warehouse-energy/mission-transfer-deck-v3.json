@@ -1,0 +1,18 @@
+{
+  "name": "transfer-deck-v3",
+  "parent_sha256": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897",
+  "blocks": {"train": [3100000, 24], "validation": [3200000, 8], "calibration": [3300000, 20], "later": [3400000, 24], "legacy": [3500000, 12]},
+  "payloads_kg": [0.0, 0.5],
+  "deck_empty_mps": [0.087, 0.100],
+  "deck_loaded_mps": [0.026, 0.033],
+  "shared_lane_mps": [0.046, 0.054],
+  "epochs": [10, 30, 60, 120, 240],
+  "seed": 3113,
+  "head_lr": 0.002,
+  "minimum_mean_gain_s": 5.0,
+  "maximum_mean_legacy_regression_s": 2.0,
+  "bootstrap_draws": 10000,
+  "selection": "Lowest mean validation extra-time MAE across both candidates and payloads. Freeze one checkpoint before later or legacy collection.",
+  "live_demo": "First later layout, both payloads, full delivery with each registered version.",
+  "unit": "Paired time gain per layout, averaged over its empty and loaded trips. Stratify bootstrap by deck side."
+}

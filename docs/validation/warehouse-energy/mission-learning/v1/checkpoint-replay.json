@@ -1,0 +1,36 @@
+{
+  "checkpoint_sha256": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897",
+  "pipeline_run": "b15d54bf-1041-4999-8ba5-e0c04c76dc1c",
+  "torch_version": "2.15.0",
+  "tolerance_s": 0.001,
+  "examples": {
+    "bay": {
+      "pair": "scene-1000059-p0-clear",
+      "candidate": "right",
+      "acquisition": "shard-8/scene-1000059-p0-clear-right-try001",
+      "raw_sha256": "66957cc5e0d8668f07e309ff86bbd2599d53c68e1749f63eeb2038a6cc45028a",
+      "frame": "shard-8/scene-1000059-p0-clear-right-try001/bay_entry-rgb-20250000000.png",
+      "cutoff_s": 21.72,
+      "predicted_s": 0.0,
+      "upper_s": 6.096000671386719
+    },
+    "aisle": {
+      "pair": "traffic-1000047-p0-clear",
+      "candidate": "direct",
+      "acquisition": "shard-6/traffic-1000047-p0-clear-direct-try001",
+      "raw_sha256": "ed7c950dad32fe66ea0fa5dbb0d2ef84479c349908f361b607f63b2d2637fad5",
+      "frame": "shard-6/traffic-1000047-p0-clear-direct-try001/dispatch-fixed-13500000000.png",
+      "cutoff_s": 15.0,
+      "predicted_s": 3.711494207382202,
+      "upper_s": 45.450313329696655
+    }
+  },
+  "replayed": {
+    "bay": 48,
+    "aisle": 24
+  },
+  "max_absolute_difference_s": {
+    "bay": 4.9591064453125e-05,
+    "aisle": 0.0001220703125
+  }
+}

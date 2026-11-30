@@ -1,0 +1,74 @@
+{
+  "blocks": {
+    "later": {
+      "pairs": 48,
+      "groups": 24,
+      "models": {
+        "v1": {
+          "mean_s": 76.419875,
+          "correct": 21
+        },
+        "v3": {
+          "mean_s": 58.78745833333333,
+          "correct": 48
+        },
+        "vision": {
+          "mean_s": 72.87329166666667,
+          "correct": 22
+        },
+        "telemetry": {
+          "mean_s": 72.79833333333333,
+          "correct": 24
+        },
+        "site_rule": {
+          "mean_s": 58.78745833333333,
+          "correct": 48
+        }
+      },
+      "changed": 27,
+      "gain_s": 17.632416666666664,
+      "ci95_s": [
+        15.657754166666669,
+        19.809696875
+      ]
+    },
+    "legacy": {
+      "pairs": 24,
+      "groups": 12,
+      "models": {
+        "v1": {
+          "mean_s": 46.137166666666666,
+          "correct": 24
+        },
+        "v3": {
+          "mean_s": 46.137166666666666,
+          "correct": 24
+        },
+        "vision": {
+          "mean_s": 46.137166666666666,
+          "correct": 24
+        },
+        "telemetry": {
+          "mean_s": 65.38775,
+          "correct": 12
+        },
+        "site_rule": {
+          "mean_s": 46.137166666666666,
+          "correct": 24
+        }
+      },
+      "changed": 0,
+      "gain_s": 0.0,
+      "ci95_s": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "checks": {
+    "gain": true,
+    "positive_interval": true,
+    "legacy_regression": true
+  },
+  "passes_paired_gates": true
+}

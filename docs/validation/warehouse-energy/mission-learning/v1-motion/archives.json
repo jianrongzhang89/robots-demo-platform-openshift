@@ -1,0 +1,123 @@
+{
+  "archives": {
+    "initial-acquisition-source.tar.gz": {
+      "uri": "s3://warehouse-missions/mission-learning/motion/v1/de64dfc2ba989728766252ea9678d2d3f353a02a4ecde2516311caa3ea84c732/initial-acquisition-source.tar.gz",
+      "sha256": "de64dfc2ba989728766252ea9678d2d3f353a02a4ecde2516311caa3ea84c732",
+      "bytes": 560837
+    },
+    "robot-source.tar.gz": {
+      "uri": "s3://warehouse-missions/mission-learning/motion/v1/d5c20c8d8823c16832d37ab256acd869193cea009443a0deaec8b09ed3e0e090/robot-source.tar.gz",
+      "sha256": "d5c20c8d8823c16832d37ab256acd869193cea009443a0deaec8b09ed3e0e090",
+      "bytes": 306530
+    },
+    "right-control-update.tar.gz": {
+      "uri": "s3://warehouse-missions/mission-learning/motion/v1/6c4ee80331cd17b80fe520ad9cafc8aa59ae5733f63844a234608974687cf580/right-control-update.tar.gz",
+      "sha256": "6c4ee80331cd17b80fe520ad9cafc8aa59ae5733f63844a234608974687cf580",
+      "bytes": 4583
+    },
+    "worker-0.tar.gz": {
+      "uri": "s3://warehouse-missions/mission-learning/motion/v1/21076357bdfe3c36df9738959161443e6565055e457540db3d625c29742fb1d0/worker-0.tar.gz",
+      "sha256": "21076357bdfe3c36df9738959161443e6565055e457540db3d625c29742fb1d0",
+      "bytes": 6205703
+    },
+    "worker-1.tar.gz": {
+      "uri": "s3://warehouse-missions/mission-learning/motion/v1/b98e5b353a4b8ac9f35db78d28f57c99e7832727533e9ca4a5e89678927a2aeb/worker-1.tar.gz",
+      "sha256": "b98e5b353a4b8ac9f35db78d28f57c99e7832727533e9ca4a5e89678927a2aeb",
+      "bytes": 5501791
+    },
+    "worker-2.tar.gz": {
+      "uri": "s3://warehouse-missions/mission-learning/motion/v1/359d54987d15fab13e870c4ebafd530442088647d06927c12daf3d3eae8d60f7/worker-2.tar.gz",
+      "sha256": "359d54987d15fab13e870c4ebafd530442088647d06927c12daf3d3eae8d60f7",
+      "bytes": 6078162
+    }
+  },
+  "attempts": [
+    {
+      "worker": 0,
+      "directory": "quiet-left-01",
+      "status": "aborted",
+      "archive": "worker-0.tar.gz",
+      "cause": "ROS Point serialization required the arrival y coordinate as a float."
+    },
+    {
+      "worker": 0,
+      "directory": "quiet-left-02",
+      "status": "accepted",
+      "archive": "worker-0.tar.gz"
+    },
+    {
+      "worker": 0,
+      "directory": "restored-01",
+      "status": "accepted",
+      "archive": "worker-0.tar.gz"
+    },
+    {
+      "worker": 0,
+      "directory": "script-direct-left-01",
+      "status": "accepted",
+      "archive": "worker-0.tar.gz"
+    },
+    {
+      "worker": 0,
+      "directory": "unavailable-01",
+      "status": "accepted",
+      "archive": "worker-0.tar.gz"
+    },
+    {
+      "worker": 1,
+      "directory": "script-bypass-right-01",
+      "status": "accepted",
+      "archive": "worker-1.tar.gz"
+    },
+    {
+      "worker": 1,
+      "directory": "stale-01",
+      "status": "accepted",
+      "archive": "worker-1.tar.gz"
+    },
+    {
+      "worker": 1,
+      "directory": "sustained-left-01",
+      "status": "aborted",
+      "archive": "worker-1.tar.gz",
+      "cause": "ROS Point serialization required the arrival y coordinate as a float."
+    },
+    {
+      "worker": 1,
+      "directory": "sustained-left-02",
+      "status": "accepted",
+      "archive": "worker-1.tar.gz"
+    },
+    {
+      "worker": 2,
+      "directory": "quiet-right-01",
+      "status": "aborted",
+      "archive": "worker-2.tar.gz",
+      "cause": "ROS Point serialization required the arrival y coordinate as a float."
+    },
+    {
+      "worker": 2,
+      "directory": "quiet-right-02",
+      "status": "accepted",
+      "archive": "worker-2.tar.gz"
+    },
+    {
+      "worker": 2,
+      "directory": "timeout-01",
+      "status": "accepted",
+      "archive": "worker-2.tar.gz"
+    },
+    {
+      "worker": 2,
+      "directory": "unavailable-right-01",
+      "status": "accepted",
+      "archive": "worker-2.tar.gz"
+    },
+    {
+      "worker": 2,
+      "directory": "wrong-version-01",
+      "status": "accepted",
+      "archive": "worker-2.tar.gz"
+    }
+  ]
+}
