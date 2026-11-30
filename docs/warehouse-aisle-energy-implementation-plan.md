@@ -1,0 +1,51 @@
+# Implementation plan for energy-aware aisle selection
+
+**Proposed simulation demo · 30 November 2026**
+
+Deliver a repeatable warehouse demonstration in which an operator submits a job, sees energy and arrival forecasts for both aisles, and watches the robot execute the selected route. After arrival, show how the same job performed on the other aisle under the same traffic schedule. The first engineering milestone is an executable test of the estimated 90 s crossover. The final deliverable is a replay with a held-out scorecard that identifies what OpenShift AI contributed. [Research use case](robot-energy-optimization-research.md#which-aisle-costs-less-for-this-delivery) · [Geometry and energy estimates](warehouse-aisle-energy-demo-analysis.md)
+
+## 1. Build and qualify the two aisles
+
+**Robotics.** Add a versioned flat-floor fixture under `config/warehouse-energy/`. Use the 14 m direct aisle, 18 m bypass, and two controlled crossings on the direct aisle between the fork and the rejoin. Include the charger link in the graph. Extend the navigation generator to build the floor, graph and corridor masks from this fixture. It currently hard-codes the position of the ramp decks. Score both routes before generating the selected corridor's Nav2 mask. Reuse the robot, velocity limits, simulated energy plugin and RMF/Nav2 waypoint audit. [Navigation generator](../scripts/warehouse-energy/build_navigation.py) · [Forced-route runner](../scripts/warehouse-energy/run_stage3_nav.py) · [Telemetry plugin](../scripts/warehouse-energy/WarehouseTelemetry.cc)
+
+Add a simulation-clock crossing controller. It publishes current occupancy and timestamped releases. At an occupied crossing, the execution layer holds the robot behind the line while keeping the RMF activity active, then resumes the same mission. A clear crossing permits continuous motion. Exercise a 150 s hold early to uncover Nav2 progress timeouts, unintended recovery, duplicate goals, or premature completion. Log actual stop-line entry, velocity, release and restart against the same clock as energy.
+
+**First deliverable.** Force both routes at empty and 0.50 kg payload. Sweep 0, 30, 90 and 150 s total wait on the direct aisle and repeat the clear bypass as the control. Accept the fixture when both routes complete, the robot respects occupied crossings, clear crossings add no forced stops, integrated Wh reconciles to the trace, and each route wins in at least one condition beyond observed repeat variation. Publish the observed crossover or range. If one route always wins, inspect clear travel time, waypoint overhead and actual dwell, then adjust the geometry or traffic range before collecting training data.
+
+## 2. Collect paired missions and calibrate the local rule
+
+**Robotics and data engineering, after fixture qualification.** The **60 pilot traversals** cover 2 routes × 2 payloads × 3 traffic regimes × 5 distinct schedules per regime. Use quiet, intermittent and sustained traffic. Start paired routes at the same simulation-clock origin, reproduce the same external traffic, and vary route order. Keep the generator's future events private. Publish only reservations already visible to the dispatcher. Capture both candidate snapshots before forcing the pilot route. Collect separate job-plus-charger runs for reserve calibration. The 60-run comparison ends at delivery.
+
+| Record | Fields needed for implementation |
+| --- | --- |
+| Dispatch snapshot | Mission and schedule IDs, graph version, capture time, candidate route and payload, clear-route ETA to each crossing, occupancy with age, visible reservations, recent clearance durations, battery state and deadline. Use schedule ID only for matching and partitioning. |
+| Outcome | Executed route, actual crossing waits, dispatch and arrival timestamps, cumulative and net modeled Wh, final reserve, completion or deferral, and any navigation violation. A bypass run supplies its own zero crossing wait. The paired direct run supplies the direct-route label. |
+| Decision | Policy and model version, candidate wait/Wh/ETA and bounds, feasibility and tie reason, selected route, and fallback status. Persist this record before execution. |
+
+Estimate clear-route Wh, powered-idle W and the cost of stopping and restarting from pilot traces. Add only the extra crossing costs to the clear-route estimate. Give the local rule the dispatch-time reservations and a typical clearance duration for the observed queue, estimated from development data. Freeze this rule, the workload mix, the tie margin, and the scoring window before final evaluation. Audit joins by ID and simulation time, coverage of both routes, and leakage across complete schedules. Report failed or deferred work alongside completed pairs. [Existing dataset builder](../scripts/warehouse-energy/build_stage3_dataset.py) · [Dispatch-to-arrival accounting](../scripts/warehouse-energy/run_stage4_trial.py)
+
+## 3. Train and serve the crossing-wait forecast
+
+**Data science and OpenShift AI platform, after the pilot data audit.** Provision a pipeline server and artifact storage in the demo's OpenShift AI project if needed. Build a CPU pipeline to validate traces, group by schedule, fit the local rule and a small tree regressor, calibrate uncertainty, and compare route decisions. Predict cumulative crossing wait in seconds from the dispatch snapshot. Both forecasters use the same calibrated travel, idle and restart terms to produce ETA and Wh. The bypass has no controlled crossings.
+
+The pilot contains only **15 independent traffic schedules**. Use pilot variance to size further collection. Hold out entire new schedules for the final test, with separate schedules for fitting, model selection and uncertainty calibration. Calibrate an upper bound for the complete job and travel to the charger with the proposed fixture's data. Package the feature schema, units, supported traffic range, fixture and dataset hashes, bounds and validation metrics with the release. [Existing training code](../scripts/warehouse-energy/train_stage3b.py) · [OpenShift AI Pipelines](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_ai_pipelines/index)
+
+Deploy a separate, versioned CPU wait-forecast endpoint using the project's serving pattern. A request carries the snapshot timestamp, feature and graph versions, and both route candidates. Return wait estimates, their bounds and model identity. The dispatcher records the resulting Wh and ETA for each route. Verify offline/served parity and record p95 inference latency. Exercise an unavailable endpoint, a timeout and a wrong model version. Each should invoke the qualified local rule. For a stale traffic feed, use a calibrated conservative wait independent of that stale reading. Actual permission to enter a crossing always comes from the execution controller. Publish a replay batch and qualification results before enabling the model in dispatch. [Serving manifest renderer](../helm/warehouse-energy-demo/openshift-ai/render.py) · [Existing client and fallback](../scripts/warehouse-energy/energy_serving_client.py)
+
+## 4. Evaluate the dispatch decision
+
+**Robotics and evaluation, after serving qualification.** Extend the selector for this fixture. Apply common route eligibility, deadline, charger-access and reserve rules. Use the frozen tie margin and a deterministic tie-break. A replay of each held-out snapshot can score all four policies against the paired traversals. Then execute representative selections through RMF/Nav2 to verify that the robot follows the scored route. [Route selector](../scripts/warehouse-energy/route_selector.py) · [Prior comparative trial analysis](../scripts/warehouse-energy/analyze_stage4.py)
+
+| Comparison | What to report |
+| --- | --- |
+| Shortest feasible route vs. physics with the local wait rule | Whether accounting for crossing delays saves Wh per completed delivery. |
+| Local wait rule vs. OpenShift AI wait forecast, with identical physics | How often learning changes the choice and the paired Wh gained or lost when it does. |
+| Earliest arrival vs. minimum Wh, using the **same learned wait forecast** | Whether energy-based selection adds value beyond avoiding delay. If the choices coincide, attribute the benefit to traffic forecasting. |
+
+**Acceptance.** Publish paired mean Wh differences and 95% intervals grouped by schedule, excess Wh over the cheaper feasible route, delivery time, deadline misses, reserve breaches, deferrals and fallback frequency. Carry forward the project's proposed targets of at least **5% mean Wh improvement** and at most **10% mean completion-time increase** versus shortest feasible dispatch, with zero reserve or navigation violations. Report energy savings only when the paired interval supports a reduction. Set the minimum worthwhile gain over the local rule before opening final results. An inconclusive or negative result still completes the comparison. [Existing acceptance targets](../config/warehouse-energy/fixture-v1.json) · [Previous evaluation scope](validation/warehouse-energy/phase-4/phase-4-report.md)
+
+## 5. Package the operator demo
+
+**Demo engineering, after held-out scoring.** Extend the existing operator view for quiet crossings, busy crossings and a wait near the measured crossover. Freeze the two candidate cards on screen at dispatch. After arrival, overlay speed and cumulative Wh for both matched trips, mark the stops, and link the decision to its model and pipeline run. Include one endpoint-unavailable replay. Provide a single run command, a saved replay for presentations, the frozen configuration, a scorecard and an evidence manifest. A second operator should be able to reproduce the route choices and trace totals from these artifacts. Label the simulation results as modeled Wh. [Operator demo runner](../scripts/warehouse-energy/run_energy_demo.py) · [Evidence storage convention](validation/warehouse-energy/README.md)
+
+For a physical follow-on, instrument pack voltage and signed current, verify against a reference meter, and repeat matched runs at the customer site's payload and traffic mix. A fixed camera or crossing controller can provide occupancy ahead of dispatch. Keep the same mission boundaries and compare site-measured Wh before making a customer energy-savings claim.
