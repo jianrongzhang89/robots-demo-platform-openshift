@@ -10,7 +10,7 @@ The v1 training run used 552 further traversals. OpenShift AI registered the cal
 
 The subsequent adaptation run registered v2 and evaluated both versions on 876 reserved simulated traversals. V1 retained both decisions under the frozen release criteria. [Fine-tuning, live deliveries and held-out results](v2/README.md)
 
-The transfer-deck extension qualified v3 for a new local navigation decision. Fine-tuning on prior camera frames and robot telemetry reduced mean bay time by 17.6 seconds across 24 new layouts. Replay the first layout with an empty robot and then with a 0.5 kg payload to see how the decision changes. [V3 results and reproduction](v3/README.md) · [Interactive replay](v3/replay.html)
+The transfer-deck extension qualified v3 for a new local navigation decision. Fine-tuning on prior camera frames and robot telemetry reduced mean bay time by 17.6 seconds across 24 new layouts. [Original v3 qualification](v3/README.md) · [10 December demo and replay instructions for the large-data v3 checkpoint](review-20261210/README.md)
 
 | Conditions at dispatch | Direct wait | Direct modeled Wh | Bypass modeled Wh | Lower-energy aisle |
 | --- | ---: | ---: | ---: | --- |

@@ -117,6 +117,10 @@ def drive(a):
 
     spec = next(layouts(read(PROTOCOL), "later"))
     ids = read(a.identities)
+    endpoint = ENDPOINT.replace("warehouse-mission-v1", "warehouse-mission-" + a.version)
+    if a.checkpoint_service:
+        # Only the KServe hostname changes; the model's prediction path stays versioned.
+        endpoint = endpoint.replace("-predictor.", "-" + ids[a.version]["model_sha256"][:12] + "-predictor.")
     a.scenario = f"deck-{a.version}-p{int(2*a.payload)}"
     main(
         a,
@@ -127,7 +131,7 @@ def drive(a):
             bay_overrides=spec["overrides"],
         ),
         served_identity=ids[a.version],
-        served_endpoint=ENDPOINT.replace("warehouse-mission-v1", "warehouse-mission-" + a.version),
+        served_endpoint=endpoint,
     )
 
 
@@ -145,6 +149,7 @@ if __name__ == "__main__":
     d.add_argument("version", choices=("v1", "v3"))
     d.add_argument("payload", type=float, choices=(0.0, 0.5))
     d.add_argument("identities", type=Path)
+    d.add_argument("--checkpoint-service", action="store_true", help="Use the service named for this checkpoint's digest")
     for q in (c, d):
         q.add_argument("--output", type=Path, required=True)
         q.add_argument("--rtf", type=float, default=5)
