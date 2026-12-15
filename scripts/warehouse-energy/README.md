@@ -1,4 +1,84 @@
-# Warehouse Phase 0/1 qualification tools
+# Warehouse energy and mission learning
+
+## Federated warehouse deliveries
+
+Use [run_federated_mission.py](run_federated_mission.py) for live transfer-deck and aisle demos.
+It creates a temporary four-pod installation in `warehouse-energy` for each delivery.
+The [single-worker manifest](../../config/warehouse-energy/mission-motion-worker.yaml) remains
+available for historical runs and supplies the same pinned runtime image to the launcher.
+
+| Pod suffix | Local ROS domain | Responsibilities |
+| --- | --- | --- |
+| `-gazebo` | 84 | Gazebo, cameras, model calls, mission runner, wheel control and recording |
+| `-rmf` | 85 | Open-RMF schedule, dispatcher, fleet adapter and waypoint completion |
+| `-nav2` | 86 | Map and TF, global costmap, advisory expiry, planner and lifecycle manager |
+| `-router` | — | Zenoh TCP 7447, reachable through a per-run Service with ingress limited to this run |
+
+### Launch and replay
+
+Use Python 3.10+ with NumPy, Pillow and PyYAML, and an authenticated `oc` with access to
+the existing project. The project needs the `warehouse-mission-v1-client` service account,
+the simulator image pull grant (first two documents of the worker manifest) and the
+[served model versions](../../docs/validation/warehouse-energy/mission-learning/v3/identities.json).
+Only the Gazebo pod mounts the client token. The launcher bundles the current sources
+and fixture into a ConfigMap and compiles the two Gazebo plugins on startup.
+
+For one delivery from the repository root, use a fresh output path. Add `--render`
+to inspect the resources offline. For a scripted control independent of the model
+endpoint, replace the version, identities and payload options with `--scenario script-direct-left`.
+
+```bash
+runner=scripts/warehouse-energy/run_federated_mission.py
+models=docs/validation/warehouse-energy/mission-learning/v3
+python3 "$runner" --version v3 --payload 0 --identities "$models/identities.json" --output /tmp/deck-empty
+```
+
+To compare both payloads and model versions, run in Bash with the same variables.
+
+```bash
+set -e
+run=$(mktemp -d)
+mkdir "$run/replay"
+for version in v1 v3; do
+  for i in 0 1; do
+    python3 "$runner" --version "$version" --payload "0.$((5*i))" \
+      --identities "$models/identities.json" --output "$run/live/p$i-$version"
+  done
+done
+python3 scripts/warehouse-energy/build_deck_replay.py --federated "$run/live" \
+  "$models/identities.json" "$models/evaluation/scorecard.json" "$run/replay"
+echo "$run/replay/replay.html"
+```
+
+These commands use the shared v3 service. For the [December 10 checkpoint](../../docs/validation/warehouse-energy/mission-learning/review-20261210/README.md#reproduce),
+use its identity file and matching scorecard, provision its private endpoint and add
+`--checkpoint-service` to the v3 launches only. Check both decision modes in
+`decisions.json` for `served`. A delivery can finish with the local fallback if a
+response is late or the model identity differs. The replay checks the served identities,
+RMF sequence and driven path.
+
+### Federation and time checks
+
+- A fresh router starts first. Each worker runs a ROS 2 DDS bridge with loopback-only
+  Cyclone DDS, disabled Zenoh multicast discovery and explicit topic directions. Only
+  `/mission/state` and each role's `command`, `result` and `status` topics cross pods.
+  Cameras, TF, costmaps, RMF services and the Nav2 action stay local.
+- The runner probes both command routes. It retries each request with the same UUID.
+  Workers cache results. RMF accepts completion only for the current goal ID.
+- Gazebo sends the map pose and simulation nanoseconds together. Each pod has one
+  local `/clock` publisher. Relays drop duplicate or backwards samples. Nav2 uses the
+  same stamp for TF. Spawn TF gates lifecycle startup, and the first costmap must
+  arrive before dispatch. Inference deadlines and advisory expiry use wall time.
+- A status gap over one wall second or lag over 1.5 simulation seconds stops the run.
+  `federation.json` records the maximum lag of the last reported state, including
+  the status reporting interval, and the final timestamps. The run requires exact
+  final clock agreement. Inspect `pods/` for bridge, planner and scheduler logs.
+- The launcher removes just the resources labeled with its unique `mission-run`
+  value after collecting results. After a hard interruption, inspect the printed
+  run ID with `oc -n warehouse-energy get pods,service,configmap,networkpolicy -l mission-run=RUN_ID`.
+  Use a new run for a simulator reset so no old goals, clocks or TF buffers survive.
+
+## Warehouse Phase 0/1 qualification tools
 
 These tools qualify a **simulation-only**, surveyed, empty two-ramp fixture.
 Phase 0 established motion and route evidence. Phase 1 added an RGB-D stream,

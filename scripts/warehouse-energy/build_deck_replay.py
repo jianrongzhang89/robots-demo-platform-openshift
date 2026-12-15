@@ -9,7 +9,18 @@ from mission_scene import Mission, ROOT, write_json
 from transfer_deck import layouts, PROTOCOL
 
 
-def build(raw, identities, score, output):
+def check_federation(stats, final_s):
+    final_ns = round(final_s * 1e9)
+    require(stats["gazebo"]["ns"] == final_ns > 0, "Gazebo clock differs from pose recording")
+    for role in ("rmf", "nav2"):
+        relay = stats[role]["relay"]
+        require(
+            relay["ns"] == final_ns and relay["samples"] > 1 and 0 <= stats[role]["max_lag_s"] <= 1.5,
+            f"{role} clock failed to follow Gazebo",
+        )
+
+
+def build(raw, identities, score, output, *, federated=False):
     layout = next(layouts(read(PROTOCOL), "later"))
     records = []
     for load in (0.0, 0.5):
@@ -103,6 +114,10 @@ def build(raw, identities, score, output):
                     frame=base64.b64encode((folder / rgb["file"]).read_bytes()).decode(),
                 )
             )
+            if federated or (folder / "federation.json").exists():
+                stats = read(folder / "federation.json")
+                check_federation(stats, poses["t"][-1])
+                records[-1]["federation"] = stats
         require(len(fixtures) == 1, "Model versions drove different fixtures")
     write_json(
         output / "deliveries.json",
@@ -126,5 +141,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("raw", "identities", "score", "output"):
         p.add_argument(name, type=Path)
+    p.add_argument("--federated", action="store_true", help="Require clock evidence for all four deliveries")
     a = p.parse_args()
-    build(a.raw, read(a.identities), read(a.score), a.output)
+    build(a.raw, read(a.identities), read(a.score), a.output, federated=a.federated)

@@ -23,6 +23,14 @@ model lifecycle operations, and multi-robot capacity verification.
 
 ---
 
+## Warehouse mission learning with Zenoh
+
+[Run the transfer-deck demo](scripts/warehouse-energy/README.md#federated-warehouse-deliveries)
+with separate Gazebo, Open-RMF and Nav2 pods and a private Zenoh router per delivery.
+The launcher saves camera frames, clock measurements, RMF waypoints and the Nav2 path
+locally before removing the run. Read the [executive summary for fleet operators](docs/warehouse-mission-learning-demo-review.md#executive-summary)
+or [watch the recorded deliveries](docs/validation/warehouse-energy/mission-learning/federated-20261214/replay.html).
+
 ## Hotel Multi-Level Navigation Demos
 
 The repository includes two supported Open-RMF hotel navigation deployments.

@@ -26,7 +26,7 @@ import rmf_adapter.easy_full_control as easy
 from mission_scene import write_json
 
 
-def configure(directory, cfg):
+def configure(directory, cfg, *, federated=False):
     nodes = cfg["nodes"]
     names = ["loading", "fork", "detour_in", "detour_out", "rejoin", "bay_entry", "arrival"]
     edges = set()
@@ -103,6 +103,9 @@ def configure(directory, cfg):
             )
         ),
     )
+    if federated:
+        planner["planner_server"]["ros__parameters"]["use_sim_time"] = True
+        planner["global_costmap"]["global_costmap"]["ros__parameters"]["use_sim_time"] = True
     for name, value in (("fleet", fleet), ("graph", graph), ("planner", planner)):
         (directory / (name + ".yaml")).write_text(yaml.safe_dump(value))
 
@@ -117,10 +120,12 @@ def wait(test, duration, description):
 
 
 class Navigation(Node):
-    def __init__(self, directory, cfg):
+    def __init__(self, directory, cfg, role="local"):
         super().__init__("mission_robot")
+        self.role = role
         self.directory, self.cfg = directory, cfg
         self.pose = [0.0, 0.0, 0.0]
+        self.sim_ns = 0
         self.sim_s = 0.0
         self.soc = 0.8
         self.activity = None
@@ -135,32 +140,36 @@ class Navigation(Node):
         self.expiry = None
         self.expired = False
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-        self.geometry = self.create_publisher(OccupancyGrid, "/mission/geometry", qos)
-        self.risk = self.create_publisher(OccupancyGrid, "/mission/advisory", qos)
         self.clock_pub = self.create_publisher(Clock, "/clock", 10)
-        self.broadcast = TransformBroadcaster(self)
-        self.request = self.create_publisher(ApiRequest, "/task_api_requests", qos)
-        self.create_subscription(ApiResponse, "/task_api_responses", self.on_response, qos)
-        self.create_subscription(Costmap, "/global_costmap/costmap_raw", self.on_map, 10)
-        self.action = ActionClient(self, ComputePathToPose, "/compute_path_to_pose")
-        self.base = np.where(np.array(Image.open(directory / "map.pgm"))[::-1, :] > 0, 0, 100).astype("int8")
-        self.zeros = np.zeros_like(self.base)
-        yy, xx = np.indices(self.base.shape)
-        self.x = -2 + (xx + 0.5) * 0.05
-        self.y = -3 + (yy + 0.5) * 0.05
-        self.robot = None
-        self.create_timer(0.04, self.tick)
-        self.create_timer(0.12, self.update_robot)
+        if role in ("local", "rmf"):
+            self.request = self.create_publisher(ApiRequest, "/task_api_requests", qos)
+            self.create_subscription(ApiResponse, "/task_api_responses", self.on_response, qos)
+            self.robot = None
+            self.create_timer(0.12, self.update_robot)
+        if role in ("local", "nav2"):
+            self.geometry = self.create_publisher(OccupancyGrid, "/mission/geometry", qos)
+            self.risk = self.create_publisher(OccupancyGrid, "/mission/advisory", qos)
+            self.broadcast = TransformBroadcaster(self)
+            self.create_subscription(Costmap, "/global_costmap/costmap_raw", self.on_map, 10)
+            self.action = ActionClient(self, ComputePathToPose, "/compute_path_to_pose")
+            self.base = np.where(np.array(Image.open(directory / "map.pgm"))[::-1, :] > 0, 0, 100).astype(
+                "int8"
+            )
+            self.zeros = np.zeros_like(self.base)
+            yy, xx = np.indices(self.base.shape)
+            self.x = -2 + (xx + 0.5) * 0.05
+            self.y = -3 + (yy + 0.5) * 0.05
+            self.send_grid(self.geometry, self.base)
+            self.send_grid(self.risk, self.zeros)
+            self.create_timer(0.04, self.tick)
         self.executor_thread = SingleThreadedExecutor()
         self.executor_thread.add_node(self)
         threading.Thread(target=self.executor_thread.spin, daemon=True).start()
-        self.send_grid(self.geometry, self.base)
-        self.send_grid(self.risk, self.zeros)
 
     def send_grid(self, pub, array):
         m = OccupancyGrid()
         m.header.frame_id = "map"
-        m.header.stamp = self.get_clock().now().to_msg()
+        m.header.stamp = self.stamp()
         m.info.height, m.info.width = array.shape
         m.info.resolution = 0.05
         m.info.origin.position.x = -2.0
@@ -169,21 +178,37 @@ class Navigation(Node):
         m.data = array.ravel().tobytes()
         pub.publish(m)
 
-    def tick(self):
+    def stamp(self):
+        if self.role == "local":
+            return self.get_clock().now().to_msg()
+        return rclpy.time.Time(nanoseconds=self.sim_ns).to_msg()
+
+    def relay_state(self, ns, pose):
+        # Called by the single-threaded executor only, after monotonic filtering.
+        self.sim_ns, self.sim_s, self.pose = ns, ns / 1e9, pose
+        self.clock_pub.publish(Clock(clock=self.stamp()))
+        if self.role == "nav2":
+            self.send_transform()
+
+    def send_transform(self):
         p = self.pose
         tf = TransformStamped()
         tf.header.frame_id = "map"
         tf.child_frame_id = "base_footprint"
-        tf.header.stamp = self.get_clock().now().to_msg()
+        tf.header.stamp = self.stamp()
         tf.transform.translation.x = p[0]
         tf.transform.translation.y = p[1]
         tf.transform.rotation.z = math.sin(p[2] / 2)
         tf.transform.rotation.w = math.cos(p[2] / 2)
         self.broadcast.sendTransform(tf)
-        clk = Clock()
-        n = round(self.sim_s * 1e9)
-        clk.clock.sec, clk.clock.nanosec = divmod(n, 10**9)
-        self.clock_pub.publish(clk)
+
+    def tick(self):
+        if self.role == "local":
+            self.send_transform()
+            clk = Clock()
+            n = round(self.sim_s * 1e9)
+            clk.clock.sec, clk.clock.nanosec = divmod(n, 10**9)
+            self.clock_pub.publish(clk)
         with self.lock:
             if self.expiry is not None and time.monotonic() >= self.expiry:
                 self.send_grid(self.risk, self.zeros)
@@ -220,6 +245,7 @@ class Navigation(Node):
         def navigate(destination, execution):
             with self.lock:
                 xy = list(destination.position)[:2]
+                self.goal_id = uuid.uuid4().hex
                 self.activity = (xy, execution)
                 self.callbacks_log.append(dict(event="navigate", xy=xy, t=self.sim_s))
 
@@ -239,14 +265,18 @@ class Navigation(Node):
         )
         if self.robot is None:
             raise RuntimeError("RMF registration failed")
-        self.fleet.more().reassign_dispatched_tasks()
+        # A fresh RMF pod has no prior jobs. Reassignment here races registration.
+        if self.role == "local":
+            self.fleet.more().reassign_dispatched_tasks()
         wait(
             lambda: self.request.get_subscription_count() > 0
-            and self.costmap is not None
-            and self.action.server_is_ready(),
+            and (self.role == "rmf" or self.planner_ready()),
             45,
             "RMF dispatcher and Nav2 readiness",
         )
+
+    def planner_ready(self):
+        return self.costmap is not None and self.action.server_is_ready()
 
     def dispatch(self, route):
         self.rid = uuid.uuid4().hex
@@ -343,12 +373,20 @@ class Navigation(Node):
         return waypoints
 
     def finish(self):
+        if self.role in ("local", "rmf"):
+            self.finish_fleet()
+        if self.role in ("local", "nav2"):
+            self.finish_plan()
+
+    def finish_fleet(self):
         wait(lambda: self.response is not None, 5, "RMF task response")
         write_json(
             self.directory / "dispatch.json", dict(response=self.response, callbacks=self.callbacks_log)
         )
         if not self.response.get("success"):
             raise RuntimeError("RMF dispatcher rejected the task")
+
+    def finish_plan(self):
         self.plan_proof["geometric_map_restored"] = bool(np.array_equal(self.costmap, self.original_costmap))
         self.plan_proof["expiry_observed"] = self.expired
         write_json(self.directory / "bay-plan.json", self.plan_proof)

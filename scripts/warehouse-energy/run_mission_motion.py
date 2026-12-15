@@ -144,6 +144,7 @@ class Motion:
     def drive(self, node, rec, cfg, case, seed, gz, events):
         from gz.msgs10.double_pb2 import Double
 
+        self.nav.recorder = rec
         wheels = [node.advertise(f"/warehouse/{s}/cmd_vel", Double) for s in ("left", "right")]
 
         def command(v=0.0, w=0.0):
@@ -171,6 +172,8 @@ class Motion:
                 x, y, yaw = p["x"], p["y"], p["yaw"]
                 self.nav.pose = [x, y, yaw]
                 self.nav.sim_s = t
+                if self.nav.role == "gazebo":
+                    self.nav.check_sync()
                 if self.route is None:
                     if t >= cfg["dispatch_s"]:
                         self.decide(rec, "aisle", cfg["dispatch_s"], cfg)
@@ -246,9 +249,7 @@ class Motion:
 
 
 def main(args, *, mission_spec=None, served_identity=None, served_endpoint=ENDPOINT, geometric=False):
-    from mission_trial import execute
     from mission_navigation import Navigation, configure
-    import rmf_adapter
     import rclpy
 
     cfg = read(FIXTURE)
@@ -275,10 +276,25 @@ def main(args, *, mission_spec=None, served_identity=None, served_endpoint=ENDPO
     write_json(out / "effective-fixture.json", cfg)
     if mission_spec is not None:
         write_json(out / "frozen-groups.json", mission_spec)
-    configure(out, cfg)
+    role = os.environ.get("MISSION_ROLE", "local")
+    if role not in ("local", "gazebo", "nav2", "rmf"):
+        raise ValueError(f"Unknown mission role {role}")
+    configure(out, cfg, federated=role != "local")
     rclpy.init()
-    rmf_adapter.init_rclcpp()
-    nav = Navigation(out, cfg)
+    if role in ("local", "rmf"):
+        import rmf_adapter
+
+        rmf_adapter.init_rclcpp()
+    if role == "gazebo":
+        from mission_federation import RemoteNavigation
+
+        nav = RemoteNavigation(out)
+    else:
+        nav = Navigation(out, cfg, role)
+    if role in ("rmf", "nav2"):
+        from mission_federation import Worker
+
+        worker = Worker(nav)
     root = Path("/opt/ros/jazzy/lib")
     commands = {
         "schedule": [
@@ -310,14 +326,22 @@ def main(args, *, mission_spec=None, served_identity=None, served_endpoint=ENDPO
             "node_names:=[planner_server]",
         ],
     }
+    if role == "nav2":
+        commands["lifecycle"].extend(["-p", "use_sim_time:=true"])
+    owned = {"gazebo": (), "rmf": ("schedule", "dispatcher"), "nav2": ("planner", "lifecycle")}
     with contextlib.ExitStack() as stack:
         children = []
         try:
-            for name, cmd in commands.items():
+            for name in owned.get(role, commands):
+                cmd = commands[name]
+                if role == "nav2" and name == "lifecycle":
+                    worker.wait_for_transform()
                 log = stack.enter_context((out / (name + ".log")).open("w"))
                 children.append(
                     subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
                 )
+            if role in ("rmf", "nav2"):
+                return worker.serve()
             nav.start_fleet()
             policy = read(POLICY)
             endpoint = served_endpoint
@@ -342,6 +366,8 @@ def main(args, *, mission_spec=None, served_identity=None, served_endpoint=ENDPO
                 stack.callback(delayed.shutdown)
                 endpoint = f"http://127.0.0.1:{delayed.server_port}/delayed"
             client = Client(identity, endpoint=endpoint)
+
+            from mission_trial import execute
 
             handler = Motion(nav, client, policy, mode)
             execute(out, cfg, case, seed, driver=handler.drive)

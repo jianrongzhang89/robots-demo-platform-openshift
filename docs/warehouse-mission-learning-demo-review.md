@@ -1,17 +1,51 @@
-# Can a robot learn which path to take from earlier missions?
+# Improving warehouse robot routes with Red Hat OpenShift and OpenShift AI
 
-**Demo rerun · 10 December 2026.** When the robot was empty, the fine-tuned model took the transfer deck and crossed the bay **20.5 seconds faster** than v1. With a 0.5 kg load, the same model switched to the shared lane. The replay compares four Gazebo deliveries: one at each payload for the registered v1 baseline (`v1-6a31e8c79a00`) and its large-data v3 update (`v3-f06b9ff1f114`). [Recorded deliveries and model versions](validation/warehouse-energy/mission-learning/review-20261210/README.md)
+## Executive summary
+
+**A robot learned when a shortcut was worth taking.** In a simulated warehouse, an empty robot crossed a loading bay **20.56 seconds sooner** after fine-tuning. With a 0.5 kg load, the same model avoided the shortcut and kept the faster route for that payload. The robot used its camera to locate the transfer deck and payload telemetry to decide whether to take it.
+
+For fleet managers, the opportunity is to use completed deliveries to improve the next shift. **Red Hat OpenShift** runs the robotics services and gives operations teams a repeatable way to test changes. **Red Hat OpenShift AI** lets teams train a model on mission recordings, compare it with the current version and track which model guided each delivery.
+
+[Watch the four deliveries](#watch-the-robot-make-the-decision) · [Explore the architecture](#demo-architecture) · [Run the demo](#run-a-live-delivery)
+
+### What the demo measured
+
+| Measure | Baseline v1 | Fine-tuned v3 | Operational meaning |
+| --- | ---: | ---: | --- |
+| Empty robot crossing the bay | 69.334 s | 48.774 s | Taking the deck cut crossing time by 29.7%. |
+| Empty robot completing the delivery | 199.392 s | 179.806 s | The complete trip took 19.59 s less, a 9.8% reduction. |
+| Loaded robot crossing the bay | 69.000 s | 69.002 s | Both versions chose the shared lane. |
+| Faster path chosen on 24 previously unseen layouts | 21 of 48 | 48 of 48 | The model adapted its route to the layout and payload. |
+
+The timing rows come from [four simulated deliveries on December 14](validation/warehouse-energy/mission-learning/federated-20261214/README.md). The last row comes from a [separate evaluation](validation/warehouse-energy/mission-learning/v3/README.md) that measured both paths for each layout and payload. A programmed rule with advance knowledge of the depot policy also scored 48 of 48. The model learned that decision from earlier trips.
+
+### Business value for fleet operators
+
+| Fleet management priority | What the demo shows | How customers could use it |
+| --- | --- | --- |
+| Test changes before committing fleet capacity | OpenShift runs the Gazebo simulator, Open-RMF dispatcher and Nav2 planner in separate pods connected through Zenoh. | Replay the same warehouse conditions to compare releases before scheduling physical robot trials. |
+| Diagnose missed delivery targets | The demo saves dispatch decisions, planned paths, actual motion and synchronized simulation timestamps. | Identify whether a delay arose during task assignment, route planning or travel, and focus improvement work there. |
+| Adapt to changing site conditions | OpenShift AI pipelines use camera data, payload and measured travel times to fine-tune and evaluate the route predictor. | Test whether a model trained on one set of missions improves performance on new layouts before sharing it across a fleet. |
+| Control model rollouts | OpenShift AI records model lineage and serves versions separately. The robot verifies each response and can fall back to local planning. | Trace a decision to the model that made it, compare versions side by side and keep a fallback available during service interruptions. |
+
+### What the time saving could mean at fleet scale
+
+Suppose **100 robots** each make **50 deliveries per day** and half encounter a crossing where they save 20.56 seconds. Across 2,500 qualifying trips, that would free about **14.3 robot-hours per day** at the bay, or **5,211 robot-hours over 365 operating days**.
+
+This example estimates time at one crossing. The demo used one simulated robot. Whether customers can turn that time into more deliveries depends on demand, congestion, charging and other bottlenecks. A site pilot should measure completed deliveries per shift, queue time and metered energy per delivery before estimating financial returns.
 
 ## Watch the robot make the decision
 
-[Build the interactive replay from the archived recordings](validation/warehouse-energy/mission-learning/review-20261210/README.md#build-the-offline-replay), then open the resulting `replay.html` in a browser. It works offline. In all four recordings the robot took the direct aisle to the same pallet on layout `bay-3400000`. The blue deck is on the left and the shared lane is on the right. The replay clocks start at bay entry.
+[Open the December 14 replay](validation/warehouse-energy/mission-learning/federated-20261214/replay.html) in a browser. It works offline. The blue transfer deck is on the left and the shared lane is on the right. The replay clock starts at bay entry.
 
-1. Select **Empty** and press **Play**. V1 takes the shared lane (**68.9 s**); v3 takes the deck (**48.4 s**).
-2. Select **0.5 kg**. The deck hasn’t moved, but v3 now predicts **54.8 s** of extra time on the deck versus **22.3 s** in the shared lane, relative to a clear passage. Both versions take the shared lane: **69.2 s** for v1 and **69.0 s** for v3.
+1. Select **Empty** and press **Play**. V1 takes the shared lane. V3 takes the deck and clears the bay about 21 seconds sooner.
+2. Select **0.5 kg**. The deck stays in place, but v3 now predicts **52.8 s** of extra time on the deck versus **24.0 s** in the shared lane. Both versions take the shared lane.
 
 ## Demo architecture
 
-The simulator and robot software run together in an OpenShift worker. The robot sends observations to an OpenShift AI model endpoint at two points in each delivery. Open-RMF coordinates the aisle itinerary, Nav2 plans the path around the pallet, and the wheel controller drives it in Gazebo. Training runs separately on data from completed trips.
+The live demo runs Gazebo, Open-RMF and Nav2 in separate OpenShift pods. A fourth pod routes Zenoh traffic between their local ROS 2 domains. Each of the three robotics pods publishes a local clock derived from the same simulation timestamps. [All three clocks agreed at the end of every delivery.](validation/warehouse-energy/mission-learning/federated-20261214/README.md)
+
+The robot sends observations to an OpenShift AI model endpoint at two points in each delivery. Open-RMF coordinates the aisle itinerary, Nav2 plans the path around the pallet, and the wheel controller drives it in Gazebo. Training runs separately on data from completed trips.
 
 ```mermaid
 flowchart TB
@@ -19,9 +53,13 @@ flowchart TB
     pipeline -.->|release records lineage| registry["OpenShift AI Model Registry"]
     store -->|weights| serving["KServe endpoints for v1 and v3"]
     registry -.->|model identity| serving
-    serving <-->|HTTPS requests and forecasts| runner["ROS 2 mission runner"]
-    runner <-->|sensors and wheel commands| sim["Gazebo robot"]
-    runner <-->|tasks and paths| nav["Open-RMF and Nav2"]
+    subgraph sim["Gazebo pod · ROS domain 84"]
+        runner["Mission runner"] <-->|sensors and wheel commands| robot["Simulated warehouse robot"]
+    end
+    serving <-->|HTTPS requests and forecasts| runner
+    runner <-->|stamped pose, commands and results| router["Zenoh router pod"]
+    router <-->|pose, dispatch and waypoints| rmf["Open-RMF pod · domain 85"]
+    router <-->|pose, advisory costs and path| nav["Nav2 pod · domain 86"]
     runner -->|recordings for replay builder| browser["Offline HTML replay"]
 ```
 
@@ -53,9 +91,13 @@ sequenceDiagram
 
 At dispatch, the runner selects the lowest modeled-energy aisle that meets the delivery deadline and battery reserve. At the bay, it adds a bounded cost to free map cells on the slower side. Nav2 plans around obstacles and the controller enforces the depot speed limits. If the prediction is late, stale or from the wrong model, the runner uses its local queue estimate for dispatch or the geometric map for bay planning. The four recorded deliveries all used verified model responses. [Robot client](../scripts/warehouse-energy/mission_client.py) · [Motion controller](../scripts/warehouse-energy/run_mission_motion.py) · [RMF and Nav2 integration](../scripts/warehouse-energy/mission_navigation.py)
 
-**To run it again**, follow the [checkpoint-pinned worker and replay commands](validation/warehouse-energy/mission-learning/review-20261210/README.md#reproduce). The large-data v3 used a separate private KServe endpoint; the shared v3 endpoint still serves the earlier checkpoint. The [replay builder](../scripts/warehouse-energy/build_deck_replay.py) verifies both decisions on each trip, checks the RMF waypoints, and compares the Nav2 path with the driven trajectory.
+**Run a new delivery** with the [federated launcher](../scripts/warehouse-energy/README.md#federated-warehouse-deliveries). Each run starts with fresh TF buffers. Gazebo publishes a timestamped pose through Zenoh, and each pod derives its local ROS clock from that stream. The runner verifies clock convergence before it accepts the recording.
+
+**To reproduce the original single-worker recording**, follow the [checkpoint-pinned worker and replay commands](validation/warehouse-energy/mission-learning/review-20261210/README.md#reproduce). The large-data v3 used a separate private KServe endpoint; the shared v3 endpoint still serves the earlier checkpoint. The [replay builder](../scripts/warehouse-energy/build_deck_replay.py) verifies both decisions on each trip, checks the RMF waypoints, and compares the Nav2 path with the driven trajectory.
 
 ## Fine-tune the model from earlier missions
+
+**Which model is in the replay?** The December 14 replay uses the shared v3 model (`v3-03ee97eea27f`). The training details and scorecard below describe the [December 10 single-worker experiment](validation/warehouse-energy/mission-learning/review-20261210/README.md), which used a larger training set and a separate v3 model (`v3-f06b9ff1f114`). Both runs used the same v1 baseline (`v1-6a31e8c79a00`).
 
 In the original warehouse, an orange marker identified the slow side, and v1 already chose correctly on every marked test approach. The new bay introduces a decision that depends on two observations. **The camera tells the robot where the deck is. Payload telemetry tells it whether it is carrying a load.** The simulator enforces a depot rule that makes the deck faster when empty and the shared lane faster when loaded. The training target comes from driving both paths and measuring how long each took. At decision time, the model sees only observations available before the fork. [Original experiment](validation/warehouse-energy/mission-learning/v2/README.md) · [Training examples and measurements](validation/warehouse-energy/mission-learning/v3/README.md#what-the-model-learned-from-earlier-trips)
 
