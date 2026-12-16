@@ -1,0 +1,64 @@
+# Historical evidence for the migration proposal. Never use these references as deployment defaults.
+# Paths are relative to the source repository at the revision below.
+sourceRevision: d84fa67cdab40df1347db47bb2f8a1bc3fa004c3
+images:
+  guard:
+    observed: image-registry.openshift-image-registry.svc:5000/semantic-navigation/semantic-safety@sha256:348fc584e70b07c6f73f9e428623240da5fc4c81ead630f0cb051c18de2d4371
+    profiles: [hotel-mat]
+    roles: [fixture, sam3-label-relay, phase6-tf-witness, sam3-observer]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/trial/pod.json]
+    proposedBuildTargets: [mat-guard]
+  camera:
+    observed: image-registry.openshift-image-registry.svc:5000/semantic-navigation/semantic-hotel-sim@sha256:c3ba94bbcbbe2283f1c46ea0f2baba398da313ffe83d2b59a63272ef91d95ebf
+    profiles: [hotel-mat]
+    roles: [camera-compressor]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/trial/pod.json]
+    proposedBuildTargets: [mat-camera]
+  viewer:
+    observed: image-registry.openshift-image-registry.svc:5000/semantic-navigation/semantic-hotel-sim@sha256:d417c9f252d1f89dd859290a4bca1f634bcfd7d3cde6d1702c409d432bd48894
+    profiles: [hotel-mat]
+    roles: [viewer]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/trial/pod.json]
+    proposedBuildTargets: [mat-viewer]
+  robotics:
+    observed: image-registry.openshift-image-registry.svc:5000/semantic-navigation/phase8-multilevel-fix@sha256:46042806035753067de14010aff4eb5d2c63e929f7c5a93e1c139311ee06c99e
+    profiles: [hotel-patrol, warehouse-deck]
+    roles: [hotel-nav2-rmf, gazebo, rmf, nav2]
+    evidence: [helm/phase8-multilevel-demo/values.yaml, config/warehouse-energy/mission-motion-worker.yaml, scripts/warehouse-energy/run_federated_mission.py]
+    proposedBuildTargets: [hotel-patrol, warehouse-worker]
+  adapter:
+    observed: image-registry.openshift-image-registry.svc:5000/semantic-navigation/semantic-cpu-adapter@sha256:20ea4f5e6bc30646f48b29895eb071d40403f8c20b0c1526aeacf06dce716d4b
+    profiles: [hotel-mat, hotel-patrol]
+    roles: [sam3-ros-adapter]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/topology/resources.json, helm/phase8-multilevel-demo/values.yaml]
+    proposedBuildTargets: [sam3-adapter]
+  predictor:
+    observed: image-registry.openshift-image-registry.svc:5000/semantic-navigation/semantic-model-server@sha256:f9bcc273a164f741426079ccf4c9d2269c9ec5e9530845029e593bf466a3aa2e
+    profiles: [hotel-mat, hotel-patrol]
+    roles: [sam3-predictor]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S2/gate-result.json, docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/preflight.json, helm/phase8-multilevel-demo/files/serving-identity.json]
+    proposedBuildTargets: [sam3-server]
+  router:
+    observed: docker.io/eclipse/zenoh@sha256:137310456cc7a75d955063513207c737f25071fbb74fd7641835c50ab8e3369f
+    profiles: [hotel-mat, warehouse-deck]
+    roles: [router]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/topology/resources.json, scripts/warehouse-energy/run_federated_mission.py]
+    proposedBuildTargets: [zenoh-router]
+  bridge:
+    observed: docker.io/eclipse/zenoh-bridge-ros2dds@sha256:38f162ae5236412f4f02e77927e22585356f7e706db39ec1c6194b9bd0d05b18
+    profiles: [hotel-mat, warehouse-deck]
+    roles: [ros2dds-bridge]
+    evidence: [docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/trial/pod.json, docs/validation/semantic-navigation/openshift-ai/S5/navigation-demo-on-24/topology/resources.json, scripts/warehouse-energy/run_federated_mission.py]
+    proposedBuildTargets: [zenoh-bridge]
+  pytorch:
+    observed: registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869
+    profiles: [warehouse-deck]
+    roles: [v1-training, v3-adaptation, evaluation, restore-checkpoint, v1-serving, v3-serving]
+    evidence: [docs/validation/warehouse-energy/mission-learning/v1/release.json, docs/validation/warehouse-energy/mission-learning/v3/release.json, apps/mission-learning/v1_pipeline.py, apps/mission-learning/render_serving.py]
+    proposedBuildTargets: [warehouse-training, warehouse-serving]
+  objectStore:
+    observed: cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4
+    profiles: [warehouse-deck]
+    roles: [optional-minio]
+    evidence: [apps/mission-learning/openshift-ai.yaml]
+    proposedBuildTargets: [minio]
