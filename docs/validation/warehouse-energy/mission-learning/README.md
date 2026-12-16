@@ -12,6 +12,8 @@ The subsequent adaptation run registered v2 and evaluated both versions on 876 r
 
 The transfer-deck extension qualified v3 for a new local navigation decision. Fine-tuning on prior camera frames and robot telemetry reduced mean bay time by 17.6 seconds across 24 new layouts. [Original v3 qualification](v3/README.md) · [10 December demo and replay instructions for the large-data v3 checkpoint](review-20261210/README.md)
 
+The [small benchmark](small-benchmark/README.md) and [10,000-traversal benchmark](large-benchmark/README.md) compare CPU and GPU training. The [9 December replay and evaluation](large-demo-20261209/README.md) document the large-data checkpoint used again on 10 December. The [14 December federated replay](federated-20261214/README.md) uses the original shared v3 checkpoint.
+
 | Conditions at dispatch | Direct wait | Direct modeled Wh | Bypass modeled Wh | Lower-energy aisle |
 | --- | ---: | ---: | ---: | --- |
 | Both crossings clear | 0.0 s | 0.484 | 0.625 | Direct by 0.141 Wh |

@@ -1,0 +1,63 @@
+{
+  "namespace": "warehouse-energy",
+  "pods": [
+    {
+      "pod": "wb-small-hxd9-fit",
+      "uid": "5f625894-203b-412f-9eed-fd3a6e57485a",
+      "node": "ip-10-0-60-135.ec2.internal",
+      "created": "2026-12-07T14:56:17Z",
+      "started": "2026-12-07T15:00:15Z",
+      "image": "registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869"
+    },
+    {
+      "pod": "wb-small-hxd9-sim0",
+      "uid": "120753f1-ef21-447d-bb70-e2f7c3df17d3",
+      "node": "ip-10-0-53-182.ec2.internal",
+      "created": "2026-12-07T14:56:17Z",
+      "started": "2026-12-07T14:56:17Z",
+      "image": "image-registry.openshift-image-registry.svc:5000/semantic-navigation/phase8-multilevel-fix@sha256:46042806035753067de14010aff4eb5d2c63e929f7c5a93e1c139311ee06c99e"
+    },
+    {
+      "pod": "wb-small-hxd9-sim1",
+      "uid": "83ca92ee-06e8-4ac7-8ba4-75fc86d2280d",
+      "node": "ip-10-0-15-146.ec2.internal",
+      "created": "2026-12-07T14:56:17Z",
+      "started": "2026-12-07T14:56:57Z",
+      "image": "image-registry.openshift-image-registry.svc:5000/semantic-navigation/phase8-multilevel-fix@sha256:46042806035753067de14010aff4eb5d2c63e929f7c5a93e1c139311ee06c99e"
+    }
+  ],
+  "simulation": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+    "workers": 2,
+    "cpu_request_per_worker": 2,
+    "cpu_limit_per_worker": 4,
+    "ram_limit_gib": 6,
+    "concurrent_gazebo_per_worker": 2,
+    "real_time_factor": 6,
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "GALLIUM_DRIVER": "llvmpipe",
+    "LP_NUM_THREADS": "2",
+    "GL_VERSION": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4",
+    "GL_RENDERER": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "gpu_devices_requested": 0
+  },
+  "training": {
+    "cpu": "AMD EPYC 7R32",
+    "cpu_request": 2,
+    "cpu_limit": 4,
+    "ram_limit_gib": 6,
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "torch": "2.7.1+cu128",
+    "driver": "580.95.05",
+    "cuda": "12.8",
+    "gpu": "NVIDIA A10G",
+    "gpu_reported_mib": 23028,
+    "cold_image_pull_s": 236.685,
+    "published_inputs_transfer_and_verification_s": 0.5603586491197348,
+    "fp32": true,
+    "tf32": false,
+    "cpu_run_visible_cuda_devices": 0,
+    "gpu_run_visible_cuda_devices": 1
+  }
+}

@@ -1,6 +1,6 @@
 # Transfer-deck deliveries · 10 December 2026
 
-[Build the offline replay](#build-the-offline-replay) · [Repeat the live deliveries](#reproduce)
+[Open the saved replay](replay.html) · [Delivery results](deliveries.json) · [Archive index](live-archives.json) · [Build the offline replay](#build-the-offline-replay) · [Repeat the live deliveries](#reproduce)
 
 These four live Gazebo deliveries used the latest registered v1 and v3 checkpoints for `warehouse-mission-cost`: `v1-6a31e8c79a00` (registry version ID 2) and `v3-f06b9ff1f114` (ID 9). The held-out scorecard comes from the 9 December evaluation of this same pair (OpenShift AI run `d2377449-d1da-40b5-992f-d360cca22965`).
 

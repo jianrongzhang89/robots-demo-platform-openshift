@@ -1,0 +1,25 @@
+{
+  "name": "transfer-deck-large-benchmark-20261207",
+  "parent_sha256": "6a31e8c79a0007358e8b4632b0251edcf37a5a4d1d07bba6c752c3cdea0fb897",
+  "blocks": {
+    "train": [4100000, 2000],
+    "validation": [4200000, 250],
+    "calibration": [4300000, 250]
+  },
+  "payloads_kg": [0.0, 0.5],
+  "deck_empty_mps": [0.087, 0.100],
+  "deck_loaded_mps": [0.026, 0.033],
+  "shared_lane_mps": [0.046, 0.054],
+  "appearance": {
+    "ambient_light": [0.65, 0.82],
+    "floor_brightness": [0.72, 1.24]
+  },
+  "epochs": [10, 30, 60, 120, 240],
+  "seed": 3113,
+  "head_lr": 0.002,
+  "minimum_mean_gain_s": 5.0,
+  "maximum_mean_legacy_regression_s": 2.0,
+  "bootstrap_draws": 10000,
+  "selection": "Lowest validation extra-time MAE across both candidates and payloads. Split by full layout.",
+  "unit": "Bay crossing time in seconds"
+}

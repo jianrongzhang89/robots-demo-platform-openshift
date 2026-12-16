@@ -1,0 +1,63 @@
+{
+  "run_date": "2026-12-07",
+  "namespace": "warehouse-energy",
+  "collection": {
+    "started_utc": "2026-12-07T15:27:23.148629Z",
+    "ended_utc": "2026-12-07T19:17:48.494229Z",
+    "elapsed_seconds": 13825.3456,
+    "accepted_traversals": 10000,
+    "accepted_traversals_per_elapsed_hour": 2603.9132,
+    "sum_traversal_wall_hours": 75.9768,
+    "failed_attempts": 0,
+    "superseded_started_receipts": 16,
+    "workers": 8,
+    "concurrent_gazebo_jobs_per_worker": 3,
+    "target_real_time_factor": 6,
+    "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+    "cpu_limit_per_worker": 4,
+    "memory_limit_gib_per_worker": 8,
+    "empty_dir_limit_gib_per_worker": 8,
+    "gpu_devices_requested": 0,
+    "rendering": {
+      "LIBGL_ALWAYS_SOFTWARE": "1",
+      "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)"
+    },
+    "simulator_image": "image-registry.openshift-image-registry.svc:5000/semantic-navigation/phase8-multilevel-fix@sha256:46042806035753067de14010aff4eb5d2c63e929f7c5a93e1c139311ee06c99e",
+    "pods": [
+      {"pod": "wb-large-20261207-s00", "node": "ip-10-0-15-146.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s01", "node": "ip-10-0-53-182.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s02", "node": "ip-10-0-30-115.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s03", "node": "ip-10-0-22-57.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s04", "node": "ip-10-0-50-14.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s05", "node": "ip-10-0-58-252.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s06", "node": "ip-10-0-53-69.ec2.internal", "started": "2026-12-07T15:26:04Z"},
+      {"pod": "wb-large-20261207-s07", "node": "ip-10-0-53-174.ec2.internal", "started": "2026-12-07T15:27:05Z"}
+    ]
+  },
+  "training": {
+    "pod": "wb-large-20261207-fit",
+    "uid": "e58b849b-89dc-46a3-80d7-ac73201338b7",
+    "node": "ip-10-0-30-1.ec2.internal",
+    "started": "2026-12-07T19:22:40Z",
+    "image": "registry.redhat.io/rhoai/odh-pipeline-runtime-pytorch-cuda-py312-rhel9@sha256:f35ce6caacf4e34d8301f1867c67227cbafdcf76abd6588b09df7960a55ea869",
+    "cpu": "AMD EPYC 7R32",
+    "requests": {"cpu": 2, "memory_gib": 12, "ephemeral_storage_gib": 8, "nvidia_gpu": 1},
+    "limits": {"cpu": 4, "memory_gib": 16, "ephemeral_storage_gib": 20, "nvidia_gpu": 1},
+    "gpu": "NVIDIA A10G",
+    "gpu_memory_mib": 23028,
+    "nvidia_driver": "580.95.05",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "precision": "FP32",
+    "tf32": false,
+    "cpu_run_visible_cuda_devices": 0,
+    "gpu_run_visible_cuda_devices": 1,
+    "warmups_per_device": 1,
+    "timed_repetitions_per_device": 3,
+    "cpu_and_gpu_used_same_host": true
+  },
+  "benchmark_driver": "../../../../../apps/mission-learning/benchmark_small.py",
+  "protocol_sha256": "82f5311686eee357903833ea52d1d8658586e28bfe13d981b02bbced2799979c"
+}
