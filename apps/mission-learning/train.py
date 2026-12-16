@@ -96,21 +96,7 @@ def evaluate(model, data, pairs, base):
     return result, predictions
 
 
-def fit(weights, train_zip, valid_zip, output):
-    if sha(weights) != WEIGHTS_SHA:
-        raise ValueError("Unexpected pretrained ResNet-18 weights")
-    torch.manual_seed(1701)
-    model = MissionModel()
-    weights_dict = torch.load(weights, map_location="cpu", weights_only=True)
-    model.encoder.load_state_dict(
-        {k: v for k, v in weights_dict.items() if not k.startswith("fc.")}, strict=True
-    )
-    model.encoder.requires_grad_(False).eval()
-    before = state_digest(model.encoder)
-    heads_before = state_digest(model.heads)
-    weights_before = {name: state_digest(head.regressor) for name, head in model.heads.items()}
-    train, pairs = load_features(model, train_zip)
-    valid, val_pairs = load_features(model, valid_zip)
+def fit_heads(model, train, valid):
     epochs = {}
     for task in TASKS:
         x, y, _ = train[task]
@@ -133,6 +119,26 @@ def fit(weights, train_zip, valid_zip, output):
                 if error < best_error:
                     best_error, best_state, epochs[task] = error, copy.deepcopy(head.state_dict()), epoch
         head.load_state_dict(best_state)
+    return epochs
+
+
+def fit(weights, train_zip, valid_zip, output, device="cpu"):
+    if sha(weights) != WEIGHTS_SHA:
+        raise ValueError("Unexpected pretrained ResNet-18 weights")
+    torch.manual_seed(1701)
+    model = MissionModel()
+    weights_dict = torch.load(weights, map_location="cpu", weights_only=True)
+    model.encoder.load_state_dict(
+        {k: v for k, v in weights_dict.items() if not k.startswith("fc.")}, strict=True
+    )
+    model.to(device)
+    model.encoder.requires_grad_(False).eval()
+    before = state_digest(model.encoder)
+    heads_before = state_digest(model.heads)
+    weights_before = {name: state_digest(head.regressor) for name, head in model.heads.items()}
+    train, pairs = load_features(model, train_zip)
+    valid, val_pairs = load_features(model, valid_zip)
+    epochs = fit_heads(model, train, valid)
     weights_after = {name: state_digest(head.regressor) for name, head in model.heads.items()}
     if state_digest(model.encoder) != before or any(weights_before[t] == weights_after[t] for t in TASKS):
         raise RuntimeError("Unexpected model weight changes")

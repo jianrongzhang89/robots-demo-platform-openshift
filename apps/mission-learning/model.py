@@ -103,6 +103,7 @@ class MissionModel(nn.Module):
 
 def load_features(model, bundle):
     """Cache fixed-encoder features per split. Read raw pixels via the same path used for inference."""
+    device = next(model.parameters()).device
     with zipfile.ZipFile(bundle) as z:
         rows = [json.loads(s) for s in z.read("examples.jsonl").splitlines()]
         pairs = [json.loads(s) for s in z.read("pairs.jsonl").splitlines()]
@@ -114,7 +115,7 @@ def load_features(model, bundle):
                 for i in range(0, len(subset), 8):
                     batch = [preprocess(task, r["inputs"], z.read) for r in subset[i : i + 8]]
                     images, numeric = map(torch.stack, zip(*batch))
-                    features.append(model.features(images, numeric))
-                targets = torch.tensor([r["target"][TARGET[task]] for r in subset], dtype=torch.float32)
+                    features.append(model.features(images.to(device), numeric.to(device)))
+                targets = torch.tensor([r["target"][TARGET[task]] for r in subset], dtype=torch.float32, device=device)
                 data[task] = (torch.cat(features), targets, subset)
     return data, pairs

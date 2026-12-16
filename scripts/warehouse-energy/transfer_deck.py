@@ -22,6 +22,10 @@ def layouts(protocol, block):
     for index, side in enumerate(sides):
         seed = start + index
         fixture = conditions(seed, "bay")
+        if appearance := protocol.get("appearance"):
+            lighting = random.Random(seed + 701)
+            fixture["ambient_light"] = lighting.uniform(*appearance["ambient_light"])
+            fixture["floor_brightness"] = lighting.uniform(*appearance["floor_brightness"])
         rng = random.Random(seed + 500)
         if block != "legacy":
             fixture["transfer_deck"] = dict(
@@ -57,7 +61,7 @@ def jobs(protocol, phase, shard, workers):
 
 
 def collect(a):
-    protocol = read(PROTOCOL)
+    protocol = read(a.protocol)
     require(a.workers > 0 and 0 <= a.shard < a.workers, "Invalid shard")
     a.output = a.output.resolve()
     a.output.mkdir(parents=True, exist_ok=True)
@@ -69,7 +73,7 @@ def collect(a):
     with (a.output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         plan = dict(
-            protocol_sha256=sha(PROTOCOL),
+            protocol_sha256=sha(a.protocol),
             fixture_sha256=sha(FIXTURE),
             phase=a.phase,
             shard=a.shard,
@@ -97,6 +101,8 @@ def collect(a):
             __file__,
             "collect",
             a.phase,
+            "--protocol",
+            str(a.protocol.resolve()),
             "--output",
             str(a.output),
             "--shard",
@@ -140,6 +146,7 @@ if __name__ == "__main__":
     sub = p.add_subparsers(dest="action", required=True)
     c = sub.add_parser("collect")
     c.add_argument("phase", choices=PHASES)
+    c.add_argument("--protocol", type=Path, default=PROTOCOL)
     c.add_argument("--shard", type=int, required=True)
     c.add_argument("--workers", type=int, required=True)
     c.add_argument("--jobs", type=int, default=2)

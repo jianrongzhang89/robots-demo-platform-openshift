@@ -12,8 +12,8 @@ from mission_scene import FIXTURE, Mission, write_json
 from transfer_deck import PROTOCOL, PHASES, jobs
 
 
-def build(raw, early, output, phase):
-    config = read(PROTOCOL)
+def build(raw, early, output, phase, protocol=PROTOCOL):
+    config = read(protocol)
     early_pairs = [json.loads(s) for s in (early / "pairs.jsonl").read_text().splitlines()]
     references = defaultdict(list)
     for p in early_pairs:
@@ -30,7 +30,7 @@ def build(raw, early, output, phase):
         expected = list(jobs(config, phase, i, count))
         require(
             plan["jobs"] == expected
-            and plan["protocol_sha256"] == sha(PROTOCOL)
+            and plan["protocol_sha256"] == sha(protocol)
             and plan["fixture_sha256"] == sha(FIXTURE),
             "Different frozen allocation",
         )
@@ -143,7 +143,7 @@ def build(raw, early, output, phase):
         dict(
             phase=phase,
             blocks=blocks,
-            protocol_sha256=sha(PROTOCOL),
+            protocol_sha256=sha(protocol),
             legacy_reference_pairs_sha256=sha(early / "pairs.jsonl"),
             receipts_sha256=sha(output / "receipts.json"),
             plans=plan_hashes,
@@ -156,6 +156,7 @@ def build(raw, early, output, phase):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("phase", choices=PHASES)
+    p.add_argument("--protocol", type=Path, default=PROTOCOL)
     for n in ("raw", "early_train", "output"):
         p.add_argument(n, type=Path)
     a = p.parse_args()
@@ -163,5 +164,5 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(dir=a.output.parent) as d:
         stage = Path(d) / "data"
         stage.mkdir()
-        build(a.raw, a.early_train, stage, a.phase)
+        build(a.raw, a.early_train, stage, a.phase, a.protocol)
         stage.rename(a.output)

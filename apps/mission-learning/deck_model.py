@@ -19,6 +19,7 @@ ARMS = ("v3", "vision", "telemetry")
 
 
 def features(model, path):
+    device = next(model.parameters()).device
     with zipfile.ZipFile(path) as z, torch.inference_mode():
         rows = [
             r
@@ -29,10 +30,10 @@ def features(model, path):
         for i in range(0, len(rows), 12):
             inputs = [preprocess("bay", r["inputs"], z.read) for r in rows[i : i + 12]]
             images, state = map(torch.stack, zip(*inputs))
-            batches.append(model.features(images, state))
+            batches.append(model.features(images.to(device), state.to(device)))
     return (
         torch.cat(batches),
-        torch.tensor([r["target"]["extra_bay_s"] for r in rows], dtype=torch.float32),
+        torch.tensor([r["target"]["extra_bay_s"] for r in rows], dtype=torch.float32, device=device),
         rows,
     )
 
